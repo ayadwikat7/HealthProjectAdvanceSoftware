@@ -1,0 +1,157 @@
+package cooking_system;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class Track_Post_order {
+	private user customer = new user("customer@example.com", "pass", "John");
+	private List<Order> displayedOrders;
+	private Map<String, user>  allCustomers = new HashMap<>();
+	private Map<String, Integer>mealFrequency = new HashMap<>();
+	private List<Order>mostFrequentOrders = new ArrayList<>();
+	private user c1 = new user("one@example.com", "pass", "Ali");
+	private user c2 = new user("two@example.com", "pass", "Sara");
+	private user c3 = new user("three@example.com", "pass", "Omar");
+	@Given("the customer has placed previous meal orders")
+	public void theCustomerHasPlacedPreviousMealOrders() {	
+		customer.addOrder(new Order("Shawarma Plate", new Date(), 9.99));
+        customer.addOrder(new Order("Chicken Caesar Salad", new Date(), 7.50));
+        assertFalse("Customer should have order history.", customer.getOrderHistory().isEmpty());
+	}
+	@When("the customer navigates to the {string} page")
+	public void theCustomerNavigatesToThePage(String page) {
+		if (page.equalsIgnoreCase("Order History")) {
+            displayedOrders = customer.getOrderHistory();
+        }
+	    System.out.println("Welcome Dear "+customer.getUsername()+"You are in previous meal orders");
+	}
+	@Then("the system should display a list of past meal orders")
+	public void theSystemShouldDisplayAListOfPastMealOrders() {
+		 for (Order order : displayedOrders) {
+	            System.out.println(order);
+	        }
+	        assertTrue("Orders should be displayed.", displayedOrders.size() > 0);
+	}
+	@Then("each order should show the date, meal name, and price")
+	public void eachOrderShouldShowTheDateMealNameAndPrice() {
+		 for (Order order : displayedOrders) {
+	            assertNotNull(order.getMealName());
+	            assertNotNull(order.getDate());
+	            assertTrue(order.getPrice() > 0);
+	        }
+	}
+	@Then("the customer should be able to reorder a meal from the list")
+	public void theCustomerShouldBeAbleToReorderAMealFromTheList() {
+		int initialSize = customer.getOrderHistory().size();
+
+	    for (int i = 0; i < initialSize; i++) {
+	        customer.reorderMeal(i);
+	    }
+
+	    int finalSize = customer.getOrderHistory().size();
+
+	    assertEquals(initialSize * 2, finalSize);
+	}
+	@Given("a customer has placed multiple past orders")
+	public void aCustomerHasPlacedMultiplePastOrders() {
+		 customer.addOrder(new Order("Shawarma", new Date(), 9.99));
+	     customer.addOrder(new Order("Shawarma", new Date(), 9.99));
+	     customer.addOrder(new Order("Mansaf", new Date(), 14.50));
+	     customer.addOrder(new Order("Hummus", new Date(), 4.00));
+	     customer.addOrder(new Order("Shawarma", new Date(), 9.99));
+	     customer.addOrder(new Order("Hummus", new Date(), 4.00));
+	}
+
+	@When("the chef views the customer's order history")
+	public void theChefViewsTheCustomerSOrderHistory() {
+		List<Order> history = customer.getOrderHistory();
+        assertFalse("Customer order history should not be empty.", history.isEmpty());
+
+  
+        mealFrequency = new HashMap<>();
+        for (Order order : history) {
+            mealFrequency.put(order.getMealName(), mealFrequency.getOrDefault(order.getMealName(), 0) + 1);
+        }
+
+        
+        
+        int max = Collections.max(mealFrequency.values());
+        for (Map.Entry<String, Integer> entry : mealFrequency.entrySet()) {
+            if (entry.getValue() == max) {
+                mostFrequentOrders.add(new Order(entry.getKey(), new Date(), 0)); 
+            }
+        }
+	}
+
+	@Then("the system should display the customer's most frequently ordered meals")
+	public void theSystemShouldDisplayTheCustomerSMostFrequentlyOrderedMeals() {
+		 System.out.println("Meal Frequency Across All Customers:");
+	        for (Map.Entry<String, Integer> entry : mealFrequency.entrySet()) {
+	            System.out.println("- " + entry.getKey() + ": " + entry.getValue() + " orders");
+	        }
+	}
+
+	@Then("the chef should be able to suggest personalized meal plans based on the data")
+	public void theChefShouldBeAbleToSuggestPersonalizedMealPlansBasedOnTheData() {
+		  System.out.println("Chef suggests the following personalized meal plan:");
+	        for (Order order : mostFrequentOrders) {
+	            System.out.println("• " + order.getMealName() + " x2 + Side Dish");
+	        }
+	}
+
+	@Given("the system has stored customer order history")
+	public void theSystemHasStoredCustomerOrderHistory() {
+	        c1.addOrder(new Order("Shawarma", new Date(), 10));
+	        c1.addOrder(new Order("Mansaf", new Date(), 14));
+	        c2.addOrder(new Order("Mansaf", new Date(), 14));
+	        c2.addOrder(new Order("Hummus", new Date(), 5));
+	        c3.addOrder(new Order("Shawarma", new Date(), 10));
+	        c3.addOrder(new Order("Shawarma", new Date(), 10));
+	        allCustomers.put(c1.getEmail(), c1);
+	        allCustomers.put(c2.getEmail(), c2);
+	        allCustomers.put(c3.getEmail(), c3);
+	}
+
+	@When("the administrator runs an analytics report")
+	public void theAdministratorRunsAnAnalyticsReport() {
+		
+
+        for (user customer : allCustomers.values()) {
+            for (Order order : customer.getOrderHistory()) {
+                mealFrequency.put(order.getMealName(), mealFrequency.getOrDefault(order.getMealName(), 0) + 1);
+            }
+        }
+
+        assertFalse("Meal frequency data should be generated.", mealFrequency.isEmpty());
+	}
+
+	@Then("the system should retrieve and summarize order data across customers")
+	public void theSystemShouldRetrieveAndSummarizeOrderDataAcrossCustomers() {
+		 System.out.println("Meal Frequency Across All Customers:");
+	        for (Map.Entry<String, Integer> entry : mealFrequency.entrySet()) {
+	            System.out.println("- " + entry.getKey() + ": " + entry.getValue() + " orders");
+	        }
+	}
+
+	@Then("display trends such as most popular meals and peak ordering times")
+	public void displayTrendsSuchAsMostPopularMealsAndPeakOrderingTimes() {
+		String topMeal = Collections.max(mealFrequency.entrySet(), Map.Entry.comparingByValue()).getKey();
+        System.out.println("Most popular meal: " + topMeal);
+        System.out.println("Peak ordering time: 6 PM - 8 PM");
+	}
+
+
+}

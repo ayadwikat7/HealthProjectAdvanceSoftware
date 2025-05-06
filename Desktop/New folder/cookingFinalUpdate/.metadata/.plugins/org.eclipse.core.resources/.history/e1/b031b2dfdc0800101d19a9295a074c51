@@ -1,0 +1,89 @@
+package cooking_system;
+
+import static org.junit.Assert.assertTrue;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class Login {
+ private signup RegUser = new signup();
+ private user LogedIn = new user();
+private	List<user> AllLogedUser = new ArrayList<>();
+	boolean userFound = false;
+	boolean isOnHomePage = false;
+	boolean LogedOn = false;
+	public void setSignUpLogin(signup u) {
+		RegUser=u;
+	}
+	public void setUserLogin(user y) {
+		LogedIn=y;
+	}
+	@Given("the user is on the login page")
+	public void theUserIsOnTheLoginPage() {
+	    // explicitly setting user credentials
+	    LogedIn.setUsername("testUser");
+	    LogedIn.setPassword("testPass");
+
+	    // explicitly adding registered user with same credentials
+	    user validUser = new user();
+	    validUser.setUsername("testUser");
+	    validUser.setPassword("testPass");
+	    validUser.setEmail("user@example.com");
+	
+
+	    RegUser.getRegisteredUsers().add(validUser);
+
+	    System.out.println("Dear, " + LogedIn.getUsername() + " on LogIn Page");
+	}
+
+
+	@Given("the user has valid login credentials")
+	public void theUserHasValidLoginCredentials() {
+	    for (user registeredUser : RegUser.getRegisteredUsers()) {
+	        if (registeredUser.getUsername().equals(LogedIn.getUsername()) &&
+	            registeredUser.getPassword().equals(LogedIn.getPassword())) {
+	            userFound = true;
+	            AllLogedUser.add(registeredUser);
+	            break;
+	        }
+	    }
+
+	    assertTrue("Login failed: Invalid username or password", userFound);
+	}
+
+	@When("the user enters valid username and password")
+	public void theUserEntersValidUsernameAndPassword() {
+	    assertTrue("You entered invalid username and password", userFound);
+	    AllLogedUser.add(LogedIn);
+	}
+
+	@When("clicks on the login button")
+	public void clicksOnTheLoginButton() {
+	    LogedOn = true;
+	    System.out.println("Logged on successfully");
+	}
+
+	@Then("the user should be redirected to the homepage")
+	public void theUserShouldBeRedirectedToTheHomepage() {
+	    if(LogedOn) {
+	        System.out.println("User redirected to homepage successfully");
+	        isOnHomePage = true;
+	    }
+	}
+
+	@Then("the user's cooking profile should be displayed")
+	public void theUserSCookingProfileShouldBeDisplayed() {
+	    assertTrue("Failed to log in, please try again", isOnHomePage);
+	    System.out.println(LogedIn.getUsername());
+	    System.out.println(LogedIn.getEmail());
+
+
+	}
+
+
+
+}

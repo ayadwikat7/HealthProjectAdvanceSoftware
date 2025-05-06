@@ -1,0 +1,15 @@
+package cooking_system;
+
+public class dietary_preferences {
+	private String Namedietarypreferences;
+	dietary_preferences(String in){
+		Namedietarypreferences=in;
+	}
+	void setNamedietarypreferences(String in) {
+		Namedietarypreferences=in;
+	} 
+	String getNamedietarypreferences() {
+		return Namedietarypreferences;
+	}
+	
+}

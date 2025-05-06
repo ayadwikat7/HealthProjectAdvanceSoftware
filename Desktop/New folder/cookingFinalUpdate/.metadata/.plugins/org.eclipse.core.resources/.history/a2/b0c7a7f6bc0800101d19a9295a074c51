@@ -1,0 +1,25 @@
+package cooking_system;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class main {
+    public static void main(String[] args) {
+        user newUser = new user("user@email.com", "MyPass123", "UserName");
+        ArrayList<user> usersReg = new ArrayList<>();
+        //object from signUp
+        signup enterUser=new signup();
+        enterUser.setUsersSignup(newUser);
+        enterUser.UserRegisterList(usersReg);
+        //object from Login
+        Login LogUser=new Login();
+        //
+        LogUser.setUserLogin(usersReg);
+        dietary_preferences preferences = new dietary_preferences(
+            "Vegan Plan",
+            dietary_preferences.DietType.VEGAN,
+            dietary_preferences.DietType.NUT_FREE
+        );
+        newUser.setDietary(preferences);
+    }
+}

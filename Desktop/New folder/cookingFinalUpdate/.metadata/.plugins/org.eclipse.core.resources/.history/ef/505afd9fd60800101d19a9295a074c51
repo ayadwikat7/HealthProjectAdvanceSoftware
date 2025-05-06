@@ -1,0 +1,95 @@
+package cooking_system;
+
+import static org.junit.Assert.*;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class Login {
+
+    private user currentUser;
+    private boolean loginResult;
+
+    @Given("the user is on the login page")
+    public void theUserIsOnTheLoginPage() {
+        System.out.println("User is on the login page");
+    }
+
+    @Given("the user has valid login credentials")
+    public void theUserHasValidLoginCredentials() {
+        currentUser = new user("validuser@email.com", "validPassword", "validUser");
+    }
+
+    @Given("the user has invalid login credentials")
+    public void theUserHasInvalidLoginCredentials() {
+        currentUser = new user("invaliduser@email.com", "wrongPassword", "invalidUser");
+    }
+
+    @Given("the username and password fields are empty")
+    public void theUsernameAndPasswordFieldsAreEmpty() {
+        currentUser = new user();
+    }
+
+    @When("the user enters valid username and password")
+    public void theUserEntersValidUsernameAndPassword() {
+        loginResult = signup.getRegisteredUsers().stream().anyMatch(
+                u -> u.getEmail().equals(currentUser.getEmail()) && u.getPassword().equals(currentUser.getPassword()));
+    }
+
+    @When("the user enters invalid username or password")
+    public void theUserEntersInvalidUsernameOrPassword() {
+        loginResult = signup.getRegisteredUsers().stream().noneMatch(
+                u -> u.getEmail().equals(currentUser.getEmail()) && u.getPassword().equals(currentUser.getPassword()));
+    }
+
+    @When("clicks on the login button")
+    public void clicksOnTheLoginButton() {
+        // Check if the user exists in the registered users list with matching credentials
+        loginResult = signup.getRegisteredUsers().stream()
+            .anyMatch(u -> u.getEmail().equals(currentUser.getEmail()) 
+                        && u.getPassword().equals(currentUser.getPassword()));
+
+        if (loginResult) {
+            System.out.println("Login successful.");
+        } else {
+            System.out.println("Login failed. Invalid username or password.");
+        }
+    }
+
+
+    @Then("the user should be redirected to the homepage")
+    public void theUserShouldBeRedirectedToTheHomepage() {
+        assertTrue("Login successful, redirecting to homepage", loginResult);
+        System.out.println("Redirecting to homepage...");
+    }
+
+    @Then("the user's cooking profile should be displayed")
+    public void theUserSCookingProfileShouldBeDisplayed() {
+        assertTrue("User cooking profile displayed", loginResult);
+        System.out.println("User cooking profile displayed.");
+    }
+
+    @Then("an error message should be displayed")
+    public void anErrorMessageShouldBeDisplayed() {
+        assertFalse("Login failed, error message displayed", loginResult);
+        System.out.println("Invalid credentials error message displayed.");
+    }
+
+    @Then("the user remains on the login page")
+    public void theUserRemainsOnTheLoginPage() {
+        assertFalse("User remains on login page", loginResult);
+        System.out.println("User still on login page.");
+    }
+
+    @Then("a validation error should be displayed")
+    public void aValidationErrorShouldBeDisplayed() {
+        assertTrue("Validation error due to empty fields", 
+                currentUser.getEmail() == null || currentUser.getPassword() == null);
+        System.out.println("Validation error: Fields cannot be empty.");
+    }
+
+    @Then("the user should remain on the login page")
+    public void theUserShouldRemainOnTheLoginPage() {
+        System.out.println("User remains on the login page due to validation errors.");
+    }
+}

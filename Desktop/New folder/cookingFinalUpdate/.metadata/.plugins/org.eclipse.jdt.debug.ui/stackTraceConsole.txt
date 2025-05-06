@@ -1,0 +1,35 @@
+io.cucumber.junit.UndefinedStepException: The step 'the user is on the login page' and 5 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("the user is on the login page")
+public void theUserIsOnTheLoginPage() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("the user has valid login credentials")
+public void theUserHasValidLoginCredentials() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the user enters valid username and password")
+public void theUserEntersValidUsernameAndPassword() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("clicks on the login button")
+public void clicksOnTheLoginButton() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the user should be redirected to the homepage")
+public void theUserShouldBeRedirectedToTheHomepage() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the user's cooking profile should be displayed")
+public void theUserSCookingProfileShouldBeDisplayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+

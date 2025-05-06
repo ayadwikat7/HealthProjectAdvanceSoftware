@@ -1,0 +1,42 @@
+package cooking_system;
+
+import java.util.ArrayList;
+
+public class main {
+    public static void main(String[] args) {
+        user newUser = new user("user@email.com", "78A#20M", "ayaDwikat");
+        
+        ArrayList<user> usersReg = new ArrayList<>();
+        
+        // Signup process (explicit registration)
+        signup enterUser = new signup();
+        enterUser.UserRegisterList(usersReg);
+        enterUser.setUsersSignup(newUser);
+
+        // Explicitly simulate the signup steps:
+        enterUser.iAmOnTheSignupPage();
+        enterUser.iEnterAValidEmailAndPassword();
+        enterUser.iConfirmThePassword();
+        enterUser.iSubmitTheSignupForm();
+        
+        // Ensure the user is actually registered now
+        Login LogUser = new Login();
+        LogUser.setUserLogin(usersReg);
+        LogUser.setEmail(newUser.getEmail());
+        LogUser.setpass(newUser.getPassword());
+
+        // Now proceed with login test scenario
+        LogUser.theUserIsOnTheLoginPage();
+        LogUser.theUserEntersAValidUsernameAndPassword();
+        LogUser.clicksTheLoginButton();
+        LogUser.theUserShouldBeRedirectedToTheHomePage();
+        LogUser.seeAWelcomeMessage();
+        
+        dietary_preferences preferences = new dietary_preferences(
+            "Vegan Plan",
+            dietary_preferences.DietType.VEGAN,
+            dietary_preferences.DietType.NUT_FREE
+        );
+        newUser.setDietary(preferences);
+    }
+}

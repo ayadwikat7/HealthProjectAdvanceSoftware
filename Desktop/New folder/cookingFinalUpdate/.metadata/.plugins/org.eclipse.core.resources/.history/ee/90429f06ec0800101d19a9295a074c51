@@ -1,0 +1,138 @@
+package cooking_system;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+import static org.junit.Assert.assertTrue;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class Al_Assistance {
+
+    private String dietaryRestrictions;
+    private List<String> availableIngredients = new ArrayList<>();
+    private int timeConstraint;
+    private Recipe recommendedRecipe= new Recipe("Vegan Pasta", "vegan", List.of("pasta", "tomato", "olive oil"), 30);
+    private boolean isMissingInfo = false;
+
+    private List<Recipe> recipeDatabase = new ArrayList<>();
+
+
+    @Given("a user provides their dietary restrictions, available ingredients, and time constraints")
+    public void provideUserDetails() {
+        dietaryRestrictions = "vegan";
+        availableIngredients.add("pasta");
+        availableIngredients.add("tomato");
+        availableIngredients.add("olive oil");
+        timeConstraint = 30;
+    }
+
+    @When("the AI processes the provided details")
+    public void processUserDetails() {
+        recommendedRecipe = findBestMatchingRecipe();
+    }
+
+    @Then("it should recommend the best recipe that meets all criteria")
+    public void verifyRecommendation() {
+        assertTrue("No recipe was recommended", recommendedRecipe != null);
+        System.out.println("Recommended Recipe: " + recommendedRecipe.getName());
+    }
+
+    @Then("explain why it is the best choice")
+    public void explainRecommendation() {
+        if (recommendedRecipe != null) {
+            System.out.println("This recipe matches your dietary restriction and uses all your ingredients.");
+        } else {
+            System.out.println("No suitable recipe found.");
+        }
+    }
+
+    @When("no exact match is available in the database")
+    public void noExactMatchAvailable() {
+        if (recommendedRecipe == null) {
+            System.out.println("No exact match found.");
+        }
+    }
+
+    @Then("the AI should suggest the closest matching recipe")
+    public void suggestClosestMatch() {
+        if (recommendedRecipe == null) {
+            recommendedRecipe = findClosestMatchingRecipe();
+            assertTrue("No close match found either", recommendedRecipe != null);
+            System.out.println("Closest Match: " + recommendedRecipe.getName());
+        }
+    }
+
+    @Then("indicate any missing or substitutable ingredients")
+    public void showMissingIngredients() {
+        if (recommendedRecipe != null) {
+            List<String> missing = recommendedRecipe.getMissingIngredients(availableIngredients);
+            if (!missing.isEmpty()) {
+                System.out.println("Missing ingredients: " + missing);
+            } else {
+                System.out.println("You have all the required ingredients.");
+            }
+        }
+    }
+
+    @Given("a user provides partial information \\(e.g., missing ingredients or time constraints)")
+    public void providePartialInformation() {
+        availableIngredients.clear();  // no ingredients provided
+        isMissingInfo = true;
+    }
+
+    @When("the AI detects missing details")
+    public void detectMissingInfo() {
+        if (isMissingInfo) {
+            System.out.println("Missing information detected.");
+        }
+    }
+
+    @Then("it should prompt the user for clarification")
+    public void promptForDetails() {
+        if (isMissingInfo) {
+            System.out.println("Please provide additional ingredients or time constraints.");
+        }
+    }
+
+    @Then("adjust its recommendation accordingly")
+    public void adjustRecommendation() {
+        if (isMissingInfo) {
+            availableIngredients.add("default ingredient");
+            timeConstraint = 30;
+            isMissingInfo = false;
+            recommendedRecipe = findClosestMatchingRecipe();
+            System.out.println("Adjusted recommendation based on default values: " +
+                    (recommendedRecipe != null ? recommendedRecipe.getName() : "None"));
+        }
+    }
+
+    private Recipe findBestMatchingRecipe() {
+        for (Recipe recipe : recipeDatabase) {
+            boolean matchesDiet = recipe.getDietaryRestriction().equalsIgnoreCase(dietaryRestrictions);
+            boolean containsAllIngredients = recipe.getIngredients().containsAll(availableIngredients);
+            boolean withinTime = recipe.getTime() <= timeConstraint;
+
+            if (matchesDiet && containsAllIngredients && withinTime) {
+                return recipe;
+            }
+        }
+        return null; // No exact match found
+    }
+
+    private Recipe findClosestMatchingRecipe() {
+        for (Recipe recipe : recipeDatabase) {
+            boolean matchesDiet = recipe.getDietaryRestriction().equalsIgnoreCase(dietaryRestrictions);
+            boolean withinTime = recipe.getTime() <= timeConstraint;
+
+            if (matchesDiet && withinTime) {
+                return recipe;
+            }
+        }
+        return null; // No close match found
+    }
+
+}

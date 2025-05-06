@@ -1,0 +1,132 @@
+package cooking_system;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+import java.util.*;
+
+public class OrderMenu {
+
+    private List<String> availableIngredients;
+    private List<String> selectedIngredients;
+    private dietary_preferences customerDietaryPreference;
+    private boolean validationFailed = false;
+    private Chef chef;
+
+    public OrderMenu() {
+        // Available ingredients
+        availableIngredients = Arrays.asList("Lettuce", "Tomato", "Cheese", "Chicken", "Beef", "Tofu", "Egg", "Milk");
+
+        // Customer dietary preference: Vegetarian for example
+        customerDietaryPreference = new dietary_preferences("Vegetarian Plan", dietary_preferences.DietType.VEGETARIAN);
+
+        // Initialize empty selections
+        selectedIngredients = new ArrayList<>();
+
+        // Create a chef for approval process
+        chef = new Chef("Chef_Gordon", "Vegetarian Expert");
+    }
+
+    // --- Existing Steps ---
+
+    @When("the system detects an incompatible or unavailable ingredient combination")
+    public void theSystemDetectsAnIncompatibleOrUnavailableIngredientCombination() {
+        List<String> incompatibleIngredients = new ArrayList<>();
+
+        for (String ingredient : selectedIngredients) {
+            boolean allowed = customerDietaryPreference.isIngredientAllowed(ingredient);
+            if (!allowed) {
+                incompatibleIngredients.add(ingredient);
+                validationFailed = true;
+            }
+        }
+
+        if (!incompatibleIngredients.isEmpty()) {
+            System.out.println("Incompatible ingredients detected: " + incompatibleIngredients);
+            chefApprovalProcess(incompatibleIngredients);
+        } else {
+            System.out.println("All ingredients are compatible with the dietary restrictions.");
+        }
+    }
+
+    @Then("it should notify the customer and suggest alternative options")
+    public void itShouldNotifyTheCustomerAndSuggestAlternativeOptions() {
+        if (validationFailed) {
+            for (String ingredient : selectedIngredients) {
+                if (!customerDietaryPreference.isIngredientAllowed(ingredient)) {
+                    String alternative = customerDietaryPreference.suggestAlternative(ingredient);
+
+                    System.out.println("Ingredient '" + ingredient + "' is not allowed.");
+
+                    // Chef approval process for substitution
+                    boolean chefApproved = chef.approveSubstitution(ingredient, alternative);
+
+                    if (chefApproved) {
+                        // Apply substitution
+                        System.out.println("Chef approved substitution! Replacing '" + ingredient + "' with '" + alternative + "'");
+                        selectedIngredients.remove(ingredient);
+                        selectedIngredients.add(alternative);
+                    } else {
+                        System.out.println("Chef rejected the substitution for '" + ingredient + "'. Please revise your selection.");
+                        // Here, you could block the order or ask for new selections.
+                    }
+                }
+            }
+        } else {
+            System.out.println("No substitutions are required. Ingredients are fine.");
+        }
+    }
+
+    // --- New Method for Chef Approval of All Detected Issues ---
+    private void chefApprovalProcess(List<String> incompatibleIngredients) {
+        for (String ingredient : incompatibleIngredients) {
+            String alternative = customerDietaryPreference.suggestAlternative(ingredient);
+            System.out.println("Requesting Chef approval for substitution: " + ingredient + " -> " + alternative);
+
+            boolean chefApproved = chef.approveSubstitution(ingredient, alternative);
+
+            if (chefApproved) {
+                System.out.println("Chef approved! Substituting '" + ingredient + "' with '" + alternative + "'.");
+                selectedIngredients.remove(ingredient);
+                selectedIngredients.add(alternative);
+            } else {
+                System.out.println("Chef rejected substitution for '" + ingredient + "'. Customer needs to make a new selection.");
+                // You could set validationFailed flag or block the order here.
+            }
+        }
+    }
+    @Given("the customer accesses the meal customization page")
+    public void theCustomerAccessesTheMealCustomizationPage() {
+        System.out.println("Customer has accessed the meal customization page.");
+        System.out.println("Available ingredients: " + availableIngredients);
+        selectedIngredients.clear(); // Reset any previous selection
+    }
+    @When("they select ingredients from the available list")
+    public void theySelectIngredientsFromTheAvailableList() {
+        // Simulate a sample selection (can be changed to dynamic input later)
+        selectedIngredients.add("Lettuce");
+        selectedIngredients.add("Cheese");
+        selectedIngredients.add("Egg");
+        selectedIngredients.add("Milk"); // Might conflict with some diets
+
+        System.out.println("Customer selected the following ingredients: " + selectedIngredients);
+    }
+    @Then("they should be able to add, remove, or modify ingredients before placing the order")
+    public void theyShouldBeAbleToAddRemoveOrModifyIngredientsBeforePlacingTheOrder() {
+        System.out.println("Customer is modifying their selection...");
+
+        // Example modification
+        if (selectedIngredients.contains("Milk")) {
+            System.out.println("Customer decides to remove 'Milk' from selection.");
+            selectedIngredients.remove("Milk");
+        }
+
+        System.out.println("Updated selection after modification: " + selectedIngredients);
+
+        // Re-check compatibility
+        theSystemDetectsAnIncompatibleOrUnavailableIngredientCombination();
+        itShouldNotifyTheCustomerAndSuggestAlternativeOptions();
+    }
+
+}

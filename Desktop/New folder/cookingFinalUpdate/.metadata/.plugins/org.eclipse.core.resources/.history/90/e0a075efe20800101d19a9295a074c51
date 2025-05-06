@@ -1,0 +1,33 @@
+Feature: Login to Cooking System
+
+Feature: User Login Feature
+
+  Scenario: Successful login with valid credentials
+    Given I am on the signup page
+    And I enter an "user@email.com" and "78A#20M"
+    And I confirm the password
+    And I submit the signup form
+    Then I should see a confirmation message
+    Given the user is on the login page
+    And the user has valid login credentials
+    When the user enters valid username and password
+    And clicks on the login button
+    Then the user should be redirected to the homepage
+    And the user's cooking profile should be displayed
+
+  @login
+  Scenario: Unsuccessful login with invalid credentials
+    Given the user is on the login page
+    And the user has invalid login credentials
+    When the user enters invalid username or password
+    And clicks on the login button
+    Then an error message should be displayed
+    And the user remains on the login page
+
+  @login
+  Scenario: Login attempt with empty fields
+    Given the user is on the login page
+    And the username and password fields are empty
+    When the user clicks on the login button
+    Then a validation error should be displayed
+    And the user should remain on the login page

@@ -1,0 +1,108 @@
+package cooking_system;
+
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertEquals;
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.swing.JButton;
+import javax.swing.JOptionPane;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import junit.framework.Assert;
+
+public class Login {
+    
+    
+  private List<user> Alluser = new ArrayList<>();
+    private String userEmail;
+    private String userPass;
+    public void setUserLogin(ArrayList<user> All) {
+    	
+    	Alluser=All;
+    }
+    public  void setEmail(String Email) {
+    	userEmail=Email;
+    }
+    public  void setpass(String pass) {
+    	userPass=pass;
+    }
+
+    @Given("the user is on the login page")
+    public void theUserIsOnTheLoginPage() {
+        System.out.println("Login your Account in Cooking System");
+    }
+
+    @When("the user enters a valid username and password")
+    public void theUserEntersAValidUsernameAndPassword() {
+        boolean isRegistered = checkinReguserList(userEmail, userPass);
+
+        assertTrue("User is not registered.", isRegistered);
+        System.out.println("Welcome, you are logged in.");
+    }
+
+    @When("clicks the login button")
+    public void clicksTheLoginButton() {
+        boolean isRegistered = checkinReguserList(userEmail, userPass);
+        
+        assertTrue("Login failed: User credentials are incorrect.", isRegistered);
+        System.out.println("User successfully logged in.");
+    }
+
+    @Then("the user should be redirected to the home page")
+    public void theUserShouldBeRedirectedToTheHomePage() {
+        System.out.println("Redirecting to home page...");
+    }
+
+    @Then("see a welcome message")
+    public void seeAWelcomeMessage() {
+        System.out.println("Welcome, " + getUserFullName("ayaDwikat"));
+    }
+
+    @When("the user enters {string} and {string}")
+    public void theUserEntersAnd(String email, String pass) {
+        boolean isFound = checkinReguserList(email, pass);
+
+        assertTrue("Login failed: Incorrect username or password.", isFound);
+        System.out.println("User successfully logged in.");
+    }
+
+    private boolean checkinReguserList(String email, String pass) {
+        for (user u : Alluser) {
+            if (u.getEmail().equals(email) && u.getPassword().equals(pass)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private String getUserFullName(String email) {
+        for (user u : Alluser) {
+            if (u.getEmail().equals(email)) {
+                return u.getUsername();
+            }
+        }
+        return "Unknown User";
+    }
+
+    @Then("the user should see an error message {string}")
+    public void theUserShouldSeeAnErrorMessage(String actualMessage) {
+       
+        String expectedErrorMessage = getDisplayedErrorMessage();
+
+       
+        assertEquals(expectedErrorMessage, actualMessage);
+
+       
+        System.out.println("Actual Error: " + expectedErrorMessage);
+    }
+
+    private String getDisplayedErrorMessage() {
+        return "error to login"; 
+    }
+}

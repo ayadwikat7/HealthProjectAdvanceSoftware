@@ -1,0 +1,138 @@
+package cooking_system;
+
+import static org.junit.Assert.*;
+import java.util.ArrayList;
+import java.util.List;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class Login {
+    private String name="aya";
+    private String pass="872*1";
+    private String Email="AyaDwikat@gmail.com";
+    private user LogedIn;
+    private List<user> AllLogedUser = new ArrayList<>();
+    boolean userFound = false;
+    boolean isOnHomePage = false;
+    boolean LogedOn = false;
+
+    public void setNameUser(String namein) {
+        name = namein;
+    }
+
+    public void setPass(String passIn) {
+        pass = passIn;
+    }
+
+    public void setEmail(String E) {
+        Email = E;
+    }
+
+    @Given("the user is on the login page")
+    public void theUserIsOnTheLoginPage() {
+        // use email clearly as username for login consistency
+       
+        System.out.println("User on login page: " + name);
+    }
+
+    @Given("the user has valid login credentials")
+    public void theUserHasValidLoginCredentials() {
+        userFound = false;
+        for (user registeredUser : signup.getRegisteredUsers()) {
+            if (registeredUser.getEmail().equals(name) && registeredUser.getPassword().equals(pass)) {
+                userFound = true;
+                LogedIn = registeredUser;
+                break;
+            }
+        }
+        assertTrue("Login failed: Invalid username or password", userFound);
+    }
+
+
+    @When("the user enters valid username and password")
+    public void theUserEntersValidUsernameAndPassword() {
+        assertTrue("You entered invalid username and password", userFound);
+    }
+
+    @When("clicks on the login button")
+    public void clicksOnTheLoginButton() {
+        if (userFound) {
+            LogedOn = true;
+            System.out.println("Logged on successfully");
+        }
+    }
+
+    @Then("the user should be redirected to the homepage")
+    public void theUserShouldBeRedirectedToTheHomepage() {
+        assertTrue("User is not logged in", LogedOn);
+        System.out.println("User redirected to homepage successfully");
+        isOnHomePage = true;
+    }
+
+    @Then("the user's cooking profile should be displayed")
+    public void theUserSCookingProfileShouldBeDisplayed() {
+        assertTrue("Failed to redirect to homepage", isOnHomePage);
+        System.out.println("User Profile:");
+        System.out.println(LogedIn.getUsername());
+        System.out.println(LogedIn.getEmail());
+    }
+
+    // Invalid credentials scenario
+    @Given("the user has invalid login credentials")
+    public void theUserHasInvalidLoginCredentials() {
+        userFound = false;
+        for (user registeredUser : signup.getRegisteredUsers()) {
+            if (registeredUser.getUsername().equals(name) && registeredUser.getPassword().equals(pass)) {
+                userFound = true;
+                break;
+            }
+        }
+        assertFalse("Credentials should be invalid, but they matched!", userFound);
+    }
+
+    @When("the user enters invalid username or password")
+    public void theUserEntersInvalidUsernameOrPassword() {
+        assertFalse("Invalid login unexpectedly succeeded", userFound);
+    }
+
+    @Then("an error message should be displayed")
+    public void anErrorMessageShouldBeDisplayed() {
+        if (!userFound) {
+            System.out.println("Error: Invalid username or password.");
+        }
+    }
+
+    @Then("the user remains on the login page")
+    public void theUserRemainsOnTheLoginPage() {
+        assertFalse("User should not be logged in", LogedOn);
+        System.out.println("User remained on login page.");
+    }
+
+    // Empty credentials scenario
+    @Given("the username and password fields are empty")
+    public void theUsernameAndPasswordFieldsAreEmpty() {
+        name = "";
+        pass = "";
+    }
+
+    @When("the user clicks on the login button")
+    public void theUserClicksOnTheLoginButton() {
+        LogedOn = false;
+        userFound = false;
+        System.out.println("Login attempted with empty fields.");
+    }
+
+    @Then("a validation error should be displayed")
+    public void aValidationErrorShouldBeDisplayed() {
+        if (name.isEmpty() || pass.isEmpty()) {
+            System.out.println("Validation Error: Username and Password cannot be empty.");
+        }
+    }
+
+    @Then("the user should remain on the login page")
+    public void theUserShouldRemainOnTheLoginPage() {
+        assertFalse("Empty login should fail", LogedOn);
+        System.out.println("User remains on login page after validation error.");
+    }
+}

@@ -1,0 +1,157 @@
+package cooking_system;
+
+import static org.junit.Assert.assertTrue;
+import java.util.ArrayList;
+import java.util.List;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class signup {
+    // Simulated database of registered users
+    private static List<user> usersRegList = new ArrayList<>();
+   private user usersnew = new user();
+   
+   public void setUsersSignup(user newUserin) {
+	   usersnew=newUserin;
+   }
+   public void UserRegisterList(ArrayList<user> userin) {
+	   usersRegList= userin;
+   }
+	protected static List<user> getRegisteredUsers() {
+		
+		return usersRegList;
+	}
+    @Given("I am on the signup page")
+    public void iAmOnTheSignupPage() {
+        System.out.println("Welcome to the Cooking System Signup Page!");
+    }
+
+    @Given("I enter a valid email and password")
+    public void iEnterAValidEmailAndPassword() {
+        
+
+        boolean isRegister = usersRegList.contains(usersnew);
+        assertTrue("This user is already registered in the system", !isRegister);
+
+        if (!isRegister) {
+            usersRegList.add(usersnew);
+            System.out.println("User successfully registered.");
+        } else {
+            System.out.println("This user is already registered in the system.");
+        }
+    }
+
+    @Given("I confirm the password")
+    public void iConfirmThePassword() {
+        if (usersnew.getPassword() == null || usersnew.getConfirmPassword() == null) {
+            System.out.println("Error: Password fields cannot be empty.");
+            return;
+        }
+
+        assertTrue("Passwords do not match", usersnew.getPassword().equals(usersnew.getConfirmPassword()));
+        System.out.println("Password confirmed successfully.");
+    }
+
+    @When("I submit the signup form")
+    public void iSubmitTheSignupForm() {
+        if (usersnew.getEmail() == null || usersnew.getPassword() == null || usersnew.getConfirmPassword() == null) {
+            System.out.println("Signup failed: All fields are required.");
+            return;
+        }
+
+        if (!usersnew.getPassword().equals(usersnew.getConfirmPassword())) {
+            System.out.println("Signup failed: Passwords do not match.");
+            return;
+        }
+
+        boolean isRegister = usersRegList.contains(usersnew);
+        if (isRegister) {
+            System.out.println("Signup failed: This user is already registered.");
+            return;
+        }
+
+        usersRegList.add(usersnew);
+        System.out.println("Signup successful! Welcome, " + usersnew.getEmail());
+    }
+
+    @Then("I should see a confirmation message")
+    public void iShouldSeeAConfirmationMessage() {
+        boolean isRegistered = usersRegList.contains(usersnew);
+        assertTrue("User should be registered to see the confirmation message", isRegistered);
+
+        System.out.println("✅ Signup successful! Confirmation message displayed.");
+    }
+
+    @Then("I should be redirected to the homepage")
+    public void iShouldBeRedirectedToTheHomepage() {
+        boolean isRegistered = usersRegList.contains(usersnew);
+        assertTrue("User is not registered, cannot redirect!", isRegistered);
+
+        System.out.println("🏠 Redirecting to homepage...");
+    }
+
+    @When("I enter an {string} and {string}")
+    public void iEnterAnEmailAndPassword(String email, String password) {
+        if (email == null || email.isEmpty() || !email.contains("@")) {
+            System.out.println("Error: Invalid email format.");
+            return;
+        }
+
+        if (password == null || password.length() < 6) {
+            System.out.println("Error: Password is too short.");
+            return;
+        }
+
+        usersnew = new user(email, password, password);
+        System.out.println("Entered email: " + email);
+        System.out.println("Entered password: " + password);
+    }
+
+    @Then("I should see an error message for {string}")
+    public void iShouldSeeAnErrorMessageForReason(String reason) {
+        switch (reason.toLowerCase()) {
+            case "invalid email format":
+                System.out.println("Error: Please enter a valid email address.");
+                break;
+            case "weak password":
+                System.out.println("Error: Password must be at least 6 characters.");
+                break;
+            case "missing email":
+                System.out.println("Error: Email is required.");
+                break;
+            case "missing password":
+                System.out.println("Error: Password is required.");
+                break;
+            default:
+                System.out.println("Error: Unknown issue. Please try again.");
+        }
+    }
+
+
+
+    @Given("I enter an already registered email")
+    public void iEnterAnAlreadyRegisteredEmail() {
+        usersnew = new user("valid@email.com", "ValidPass123", "ValidPass123");
+
+        usersRegList.add(usersnew); // Simulate that the user is already registered
+        System.out.println("User already registered: " + usersnew.getEmail());
+    }
+
+    @Given("I enter a valid password")
+    public void iEnterAValidPassword() {
+        usersnew.setPassword("ValidPass123");
+        usersnew.setConfirmPassword("ValidPass123");
+        System.out.println("Password set: " + usersnew.getPassword());
+    }
+
+    @Then("I should see an error message for existing user")
+    public void iShouldSeeAnErrorMessageForExistingUser() {
+        boolean isRegister = usersRegList.contains(usersnew);
+        assertTrue("Error: User is already registered", isRegister);
+
+        System.out.println("❌ Signup failed: This user is already registered.");
+    }
+	
+
+}

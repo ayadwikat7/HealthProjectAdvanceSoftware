@@ -1,0 +1,204 @@
+package cooking_system;
+import static org.junit.Assert.assertTrue;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class storDietary {
+	
+	    dietary_preferences userDietary;
+	    List<dietary_preferences> allUserDietary = new ArrayList<>();
+	    ArrayList<user> RegUser = new ArrayList<>();
+	    List<user> LogedUser = new ArrayList<>();
+	    user NewUser;
+	public storDietary(dietary_preferences userDietaryin,List<dietary_preferences> allUserDietaryin ,
+			 ArrayList<user> RegUserin,List<user> LogedUserin,user NewUserin
+			){
+		
+		userDietary=userDietaryin;
+		allUserDietary=allUserDietaryin;
+		RegUser=RegUserin;
+		LogedUser=LogedUserin;
+		NewUser=NewUserin;
+	}
+    boolean isLogged(user inter) {
+        for (user registeredUser : RegUser) {
+            if (inter.getEmail().equals(registeredUser.getEmail()) && 
+                inter.getPassword().equals(registeredUser.getPassword())) {
+                
+                if (!LogedUser.contains(registeredUser)) {
+                    LogedUser.add(registeredUser);
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Given("a customer is logged into the system")
+    public void aCustomerIsLoggedIntoTheSystem() {
+       
+        if (!RegUser.contains(NewUser)) {
+            RegUser.add(NewUser);
+        }
+        
+        boolean Loged = isLogged(NewUser);
+        assertTrue("You Don't have an account yet.", Loged);
+        System.out.println("Successfully logged in");
+    }
+              
+    @Given("the customer navigates to the dietary preferences section")
+    public void theCustomerNavigatesToTheDietaryPreferencesSection() {
+        System.out.println("You are on the food preferences page");
+    }
+
+    @When("the customer enters their dietary preferences and allergies")
+    public void theCustomerEntersTheirDietaryPreferencesAndAllergies() {
+        if (isLogged(NewUser)) {
+            NewUser.setDietary(userDietary);
+        }
+    }
+
+    @When("saves the preferences")
+    public void savesThePreferences() {
+        boolean isSaved = false;
+        if (isLogged(NewUser)) {
+            if (!allUserDietary.contains(NewUser.getDietary())) {
+                isSaved = true;
+                allUserDietary.add(NewUser.getDietary());
+            }
+        }
+        assertTrue("This dietary preference is already saved.", isSaved);
+    }
+
+    @Then("the system stores the preferences successfully")
+    public void theSystemStoresThePreferencesSuccessfully() {
+        boolean isStored = false;
+        
+        if (isLogged(NewUser)) {
+            isStored = allUserDietary.contains(NewUser.getDietary());
+        }
+
+        assertTrue("Failed to store dietary preferences!", isStored);
+        System.out.println("Dietary preferences stored successfully.");
+    }
+
+    @Then("the system confirms the preferences are saved")
+    public void theSystemConfirmsThePreferencesAreSaved() {
+        boolean isConfirmed = false;
+
+        if (isLogged(NewUser)) {
+            isConfirmed = allUserDietary.contains(NewUser.getDietary());
+        }
+
+        assertTrue("Dietary preferences were not saved!", isConfirmed);
+        System.out.println("The system confirms that dietary preferences are saved successfully.");
+    }
+	@Given("a chef is logged into the system")
+	public void aChefIsLoggedIntoTheSystem() {
+		 user ChefUser = new user("Chef_JohnDoe@example.com", "chefpassword", "JohnDoe");
+
+		    // Ensure the chef is registered before login
+		    if (!RegUser.contains(ChefUser)) {
+		        RegUser.add(ChefUser);
+		    }
+
+		    boolean isChef = ChefUser.isChef() && isLogged(ChefUser);
+		    assertTrue("You Are Not a Chef", isChef);
+		    System.out.println("Welcome Chef " + ChefUser.getUsername());
+		
+	}
+
+	@Given("the chef navigates to the customer preferences section")
+	public void theChefNavigatesToTheCustomerPreferencesSection() {
+		System.out.println("You are on the food preferences page");
+	}
+
+	@When("the chef selects a customer order")
+	public void theChefSelectsACustomerOrder() {
+		 System.out.println("Chef has selected a customer order.");	
+	}
+
+	@Then("the chef can view the customer's dietary preferences and allergies")
+	public void theChefCanViewTheCustomerSDietaryPreferencesAndAllergies() {
+		 if (!LogedUser.isEmpty()) {
+		        user selectedCustomer = LogedUser.get(0);
+		        
+		        // Check if customer has dietary preferences
+		        if (selectedCustomer.getDietary() != null) {
+		            System.out.println("Chef is viewing dietary preferences: " + selectedCustomer.getDietary().getNamedietarypreferences());
+		        } else {
+		            System.out.println("Customer has no dietary preferences set.");
+		        }
+		    } else {
+		        System.out.println("No logged-in customers available.");
+		    }
+	}
+
+	@Given("a customer has dietary preferences and allergies stored in the system")
+	public void aCustomerHasDietaryPreferencesAndAllergiesStoredInTheSystem() {
+		 // Ensure the customer has dietary preferences
+	    if (NewUser.getDietary() == null) {
+	        NewUser.setDietary(new dietary_preferences("Vegetarian"));  // Assign default dietary preference
+	    }
+
+	    boolean customerHasDietary = NewUser.getDietary() != null;
+	    assertTrue("You do not have any dietary preferences", customerHasDietary);
+	    System.out.println("Customer dietary preferences are stored: " + NewUser.getDietary().getNamedietarypreferences());
+	    
+	}
+
+	@When("the customer browses the meal recommendations")
+	public void theCustomerBrowsesTheMealRecommendations() {
+		System.out.println("Customer is browsing meal recommendations...");
+	}
+
+	@Then("the system suggests meals that match the customer's dietary preferences")
+	public void theSystemSuggestsMealsThatMatchTheCustomerSDietaryPreferences() {
+		// Simulated meal database (In a real system, this would be fetched from a DB)
+	    List<String> mealDatabase = List.of("Vegetarian Salad", "Vegan Burger", "Grilled Chicken", "Fish Curry");
+
+	    // Retrieve customer's dietary preference
+	    String customerPreference = NewUser.getDietary().getNamedietarypreferences();
+	    
+	    // Filter meals that match the preference
+	    List<String> recommendedMeals = new ArrayList<>();
+	    for (String meal : mealDatabase) {
+	        if (meal.toLowerCase().contains(customerPreference.toLowerCase())) {
+	            recommendedMeals.add(meal);
+	        }
+	    }
+
+	    boolean hasRecommendations = !recommendedMeals.isEmpty();
+	    assertTrue("No suitable meal recommendations found!", hasRecommendations);
+
+	    System.out.println("Recommended meals for " + customerPreference + ": " + recommendedMeals);
+	}
+
+	@Then("does not suggest meals containing allergens")
+	public void doesNotSuggestMealsContainingAllergens() {
+		  List<String> allergenMeals = List.of("Peanut Butter Sandwich", "Shrimp Pasta", "Fish Curry");
+
+		    // Retrieve customer's dietary preference
+		    String customerPreference = NewUser.getDietary().getNamedietarypreferences();
+		    
+		    // Ensure no allergens are recommended
+		    boolean containsAllergens = false;
+		    for (String meal : allergenMeals) {
+		        if (meal.toLowerCase().contains(customerPreference.toLowerCase())) {
+		            containsAllergens = true;
+		            break;
+		        }
+		    }
+
+		    assertTrue("Allergen-containing meals were suggested!", !containsAllergens);
+		    System.out.println("No allergen meals were suggested for " + customerPreference);
+	}
+
+
+
+}

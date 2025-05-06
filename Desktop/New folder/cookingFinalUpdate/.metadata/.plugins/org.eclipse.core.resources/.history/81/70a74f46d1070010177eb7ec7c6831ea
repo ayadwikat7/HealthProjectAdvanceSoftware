@@ -1,0 +1,125 @@
+package cooking_system;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+public class SuggestAlternative {
+
+    private user customer;
+    private Chef chef;
+    private List<String> selectedIngredients;
+    private List<String> dietaryRestrictedIngredients;
+    private List<String> suggestedAlternatives;
+    private boolean chefApprovedSubstitution;
+    private boolean autoAppliedSubstitution;
+
+    @Given("a customer selects ingredients for their meal")
+    public void aCustomerSelectsIngredientsForTheirMeal() {
+        customer = new user("customer@gmail.com", "password123", "customerUser");
+
+        // Simulate selected ingredients
+        selectedIngredients = Arrays.asList("Milk", "Egg", "Flour", "Peanut Butter");
+
+        // Assume the customer has dietary restrictions (e.g., no peanuts)
+        dietaryRestrictedIngredients = Arrays.asList("Peanut Butter");
+
+        System.out.println(customer.getUsername() + " selected ingredients: " + selectedIngredients);
+    }
+
+    @When("an ingredient is unavailable or does not fit their dietary restrictions")
+    public void anIngredientIsUnavailableOrDoesNotFitTheirDietaryRestrictions() {
+        suggestedAlternatives = new ArrayList<>();
+
+        // Check for restricted ingredients and suggest alternatives
+        for (String ingredient : selectedIngredients) {
+            if (dietaryRestrictedIngredients.contains(ingredient)) {
+                String alternative = findAlternative(ingredient);
+                suggestedAlternatives.add(alternative);
+                System.out.println("Suggested alternative for " + ingredient + ": " + alternative);
+            }
+        }
+    }
+
+    @Then("the system should suggest suitable alternative ingredients")
+    public void theSystemShouldSuggestSuitableAlternativeIngredients() {
+        if (suggestedAlternatives.isEmpty()) {
+            System.out.println("No substitutions needed.");
+        } else {
+            System.out.println("Suggested alternatives: " + suggestedAlternatives);
+        }
+    }
+
+    @Given("an ingredient substitution has been suggested")
+    public void anIngredientSubstitutionHasBeenSuggested() {
+        if (!suggestedAlternatives.isEmpty()) {
+            System.out.println("Substitution suggestion ready for chef approval.");
+        } else {
+            System.out.println("No substitution suggestions found.");
+        }
+    }
+
+    @When("the chef receives an alert about the substitution")
+    public void theChefReceivesAnAlertAboutTheSubstitution() {
+        chef = new Chef("Chef_John", "General");
+
+        System.out.println(chef.getName() + " received substitution alert: " + suggestedAlternatives);
+    }
+
+    @Then("the chef should be able to approve or adjust the final recipe")
+    public void theChefShouldBeAbleToApproveOrAdjustTheFinalRecipe() {
+        // For simplicity, the chef approves the first suggested alternative
+        if (!suggestedAlternatives.isEmpty()) {
+            chefApprovedSubstitution = true;
+            System.out.println(chef.getName() + " approved substitution(s): " + suggestedAlternatives);
+        } else {
+            chefApprovedSubstitution = false;
+            System.out.println(chef.getName() + " found no substitution to approve.");
+        }
+    }
+
+    @Given("an ingredient is unavailable and a pre-approved substitution exists")
+    public void anIngredientIsUnavailableAndAPreApprovedSubstitutionExists() {
+        // Simulate that a pre-approved substitution exists
+        suggestedAlternatives = Arrays.asList("Almond Butter");
+        System.out.println("Pre-approved substitution exists for unavailable ingredient.");
+    }
+
+    @When("the system detects a compatible replacement")
+    public void theSystemDetectsACompatibleReplacement() {
+        if (!suggestedAlternatives.isEmpty()) {
+            autoAppliedSubstitution = true;
+            System.out.println("System detected compatible replacement: " + suggestedAlternatives);
+        } else {
+            autoAppliedSubstitution = false;
+        }
+    }
+
+    @Then("the system should automatically apply the substitution and notify the customer")
+    public void theSystemShouldAutomaticallyApplyTheSubstitutionAndNotifyTheCustomer() {
+        if (autoAppliedSubstitution) {
+            System.out.println("System automatically applied substitution: " + suggestedAlternatives);
+            System.out.println("Notification sent to customer " + customer.getUsername() + ": substitution applied.");
+        } else {
+            System.out.println("No automatic substitution applied.");
+        }
+    }
+
+    // Mock method to find an alternative ingredient based on simple logic
+    private String findAlternative(String ingredient) {
+        switch (ingredient) {
+            case "Peanut Butter":
+                return "Almond Butter";
+            case "Milk":
+                return "Soy Milk";
+            case "Egg":
+                return "Flaxseed Meal";
+            default:
+                return "Generic Substitute";
+        }
+    }
+}

@@ -1,0 +1,25 @@
+@authentication
+Feature: Login to Cooking System
+
+
+  Scenario: Successful login with valid email and password
+    Given the user is on the login page
+    When the user enters a valid "<email>" and "<password>"
+    And clicks the login button
+    Then the user should be redirected to the home page
+    And see a welcome message
+
+Scenario Outline: Successful login with dynamic email and password
+    Given the user is on the login page
+    When the user enters "<email>" and "<password>"
+    And clicks the login button
+    Then the user should be redirected to the home page
+    And see a welcome message
+
+Examples:
+    | email            | password |
+    | user@email.com   | 78A#20M  |
+    | test@user.com    | Pass123  |
+
+
+ 

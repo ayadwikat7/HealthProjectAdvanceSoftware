@@ -1,0 +1,40 @@
+package cooking_system;
+
+import java.util.ArrayList;
+
+
+
+import java.util.ArrayList;
+
+public class main {
+    public static void main(String[] args) {
+        user newUser = new user("user@email.com", "78A#20M", "ayaDwikat");
+
+        // Initialize signup with proper list
+        signup enterUser = new signup();
+        enterUser.setUsersSignup(newUser);
+
+        // Prepare login with the same registered list
+        Login loginProcess = new Login();
+        loginProcess.setSignUpLogin(enterUser);
+
+        loginProcess.setEmail(newUser.getEmail());
+        loginProcess.setNameUser(newUser.getUsername());
+        loginProcess.setPass(newUser.getPassword());
+
+        dietary_preferences preferences = new dietary_preferences(
+            "Vegan Plan",
+            dietary_preferences.DietType.VEGAN,
+            dietary_preferences.DietType.NUT_FREE
+        );
+        newUser.setDietary(preferences);
+
+        // Run steps explicitly (for testing)
+        loginProcess.theUserIsOnTheLoginPage();
+        loginProcess.theUserHasValidLoginCredentials();
+        loginProcess.theUserEntersValidUsernameAndPassword();
+        loginProcess.clicksOnTheLoginButton();
+        loginProcess.theUserShouldBeRedirectedToTheHomepage();
+        loginProcess.theUserSCookingProfileShouldBeDisplayed();
+    }
+}

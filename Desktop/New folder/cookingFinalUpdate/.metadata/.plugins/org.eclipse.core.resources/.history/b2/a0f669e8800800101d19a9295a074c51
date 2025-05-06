@@ -1,0 +1,27 @@
+@orderHistory
+Feature: Customer Order History
+ 
+
+  @customer
+  Scenario: Customer views past meal orders
+    Given a customer is logged into the system
+    And the customer has placed previous meal orders
+    When the customer navigates to the "Order History" page
+    Then the system should display a list of past meal orders
+    And each order should show the date, meal name, and price
+    And the customer should be able to reorder a meal from the list
+
+  @chef
+  Scenario: Chef accesses customer order history
+    Given a chef is logged into the system
+    And a customer has placed multiple past orders
+    When the chef views the customer's order history
+    Then the system should display the customer's most frequently ordered meals
+    And the chef should be able to suggest personalized meal plans based on the data
+
+  @admin
+  Scenario: System administrator analyzes customer order trends
+    Given the system has stored customer order history
+    When the administrator runs an analytics report
+    Then the system should retrieve and summarize order data across customers
+    And display trends such as most popular meals and peak ordering times

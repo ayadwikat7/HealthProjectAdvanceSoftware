@@ -1,0 +1,120 @@
+package cooking_system;
+
+import java.util.*;
+
+public class dietary_preferences {
+
+    private String Namedietarypreferences;
+
+    // Additional: Manage multiple dietary restrictions
+    public enum DietType {
+        VEGAN,
+        VEGETARIAN,
+        GLUTEN_FREE,
+        NUT_FREE,
+        DAIRY_FREE
+    }
+
+    private Set<DietType> userRestrictions;
+
+    // Ingredient restrictions mapping
+    private static final Map<String, List<DietType>> ingredientRestrictions = new HashMap<>();
+
+    // Pre-approved substitutions
+    private static final Map<String, String> ingredientSubstitutes = new HashMap<>();
+
+    // Static initializer block for restrictions and substitutions
+    static {
+        // Map ingredients to dietary restriction types
+        ingredientRestrictions.put("Milk", Arrays.asList(DietType.VEGAN, DietType.DAIRY_FREE));
+        ingredientRestrictions.put("Egg", Arrays.asList(DietType.VEGAN));
+        ingredientRestrictions.put("Flour", Arrays.asList()); // Allowed by all
+        ingredientRestrictions.put("Peanut Butter", Arrays.asList(DietType.NUT_FREE));
+        ingredientRestrictions.put("Wheat Flour", Arrays.asList(DietType.GLUTEN_FREE));
+        ingredientRestrictions.put("Cheese", Arrays.asList(DietType.VEGAN, DietType.DAIRY_FREE));
+
+        // Define pre-approved substitutions
+        ingredientSubstitutes.put("Milk", "Soy Milk");
+        ingredientSubstitutes.put("Egg", "Flaxseed Meal");
+        ingredientSubstitutes.put("Peanut Butter", "Sunflower Seed Butter");
+        ingredientSubstitutes.put("Wheat Flour", "Almond Flour");
+        ingredientSubstitutes.put("Cheese", "Vegan Cheese");
+    }
+
+    // Constructor: Set the named preference and optional restrictions
+    public dietary_preferences(String Namedietarypreferences, DietType... restrictions) {
+        this.Namedietarypreferences = Namedietarypreferences;
+        this.userRestrictions = new HashSet<>(Arrays.asList(restrictions));
+    }
+
+    // Getter and setter for Namedietarypreferences
+    public String getNamedietarypreferences() {
+        return Namedietarypreferences;
+    }
+
+    public void setNamedietarypreferences(String Namedietarypreferences) {
+        this.Namedietarypreferences = Namedietarypreferences;
+    }
+
+    // Get user dietary restrictions
+    public Set<DietType> getUserRestrictions() {
+        return userRestrictions;
+    }
+
+    // Add a dietary restriction
+    public void addRestriction(DietType restriction) {
+        userRestrictions.add(restriction);
+    }
+
+    // Check if an ingredient fits user dietary preferences
+    public boolean isIngredientAllowed(String ingredient) {
+        List<DietType> restrictedFor = ingredientRestrictions.getOrDefault(ingredient, new ArrayList<>());
+
+        for (DietType userRestriction : userRestrictions) {
+            if (restrictedFor.contains(userRestriction)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // Suggest an alternative for a restricted ingredient
+    public String suggestAlternative(String ingredient) {
+        if (!isIngredientAllowed(ingredient)) {
+            return ingredientSubstitutes.getOrDefault(ingredient, "Generic Substitute");
+        } else {
+            return ingredient; // No substitution needed
+        }
+    }
+
+    // Utility to display dietary preferences and restrictions
+    public void printUserPreferences() {
+        System.out.println("Named Dietary Preference: " + Namedietarypreferences);
+        if (userRestrictions.isEmpty()) {
+            System.out.println("No specific dietary restrictions.");
+        } else {
+            System.out.println("Dietary Restrictions: " + userRestrictions);
+        }
+    }
+
+    // Example usage / test
+    public static void main(String[] args) {
+
+        dietary_preferences userDiet = new dietary_preferences("Vegan Plan", DietType.VEGAN, DietType.NUT_FREE);
+
+        userDiet.printUserPreferences();
+
+        List<String> ingredients = Arrays.asList("Milk", "Egg", "Peanut Butter", "Flour", "Cheese");
+
+        for (String ingredient : ingredients) {
+            boolean allowed = userDiet.isIngredientAllowed(ingredient);
+            String suggestion = userDiet.suggestAlternative(ingredient);
+
+            if (!allowed) {
+                System.out.println("Ingredient '" + ingredient + "' is restricted. Suggested alternative: " + suggestion);
+            } else {
+                System.out.println("Ingredient '" + ingredient + "' is allowed.");
+            }
+        }
+    }
+}

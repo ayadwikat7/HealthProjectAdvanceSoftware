@@ -1,0 +1,64 @@
+package cooking_system;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+public class main {
+    public static void main(String[] args) {
+        user newUser = new user("user@email.com", "78A#20M", "ayaDwikat");
+
+        // Explicitly register the user clearly
+        signup enterUser = new signup();
+        signup.getRegisteredUsers().add(newUser); // directly add to static list
+     // Example usage from main.java
+        SuggestAlternative suggestAlt = new SuggestAlternative();
+
+        suggestAlt.setDietaryRestrictedIngredients(Arrays.asList("Milk", "Egg", "Flour", "Peanut Butter"));
+        suggestAlt.setDietaryRestrictedIngredients(Collections.singletonList("Peanut Butter"));
+
+        user customer = new user("example@gmail.com", "password", "exampleUser");
+        suggestAlt.setCustomer(customer);
+
+        Chef chef = new Chef("Chef_Anne", "Vegan");
+        suggestAlt.setChef(chef);
+        OrderMenu orderMenu = new OrderMenu();
+        dietary_preferences preferences = new dietary_preferences(
+                "Vegan Plan",
+                dietary_preferences.DietType.VEGAN,
+                dietary_preferences.DietType.NUT_FREE
+            );
+            newUser.setDietary(preferences);
+        orderMenu.setAvailableIngredients(Arrays.asList("Lettuce", "Tomato", "Cheese", "Chicken", "Beef", "Tofu", "Egg", "Milk"));
+        orderMenu.setSelectedIngredients(Arrays.asList("Tomato", "Tofu", "Egg"));
+        orderMenu.setCustomerDietaryPreference(preferences);
+        orderMenu.setValidationFailed(false);
+        orderMenu.setChef(new Chef("Chef_Anne", "Vegan Specialist"));
+
+        OrderAndMenuReminder reminder = new OrderAndMenuReminder();
+
+        Map<String, user> customerMap = new HashMap<>();
+       
+        customerMap.put(newUser.getEmail(), newUser);
+
+        reminder.setCustomers(customerMap);
+        reminder.setChef(new Chef("Chef_Maria", "French Cuisine"));
+        reminder.setTask(new Task("Prepare Croissants", "French Cuisine", 30));
+        reminder.setCustomer(newUser);
+
+        // Start Login Process
+        Login loginProcess = new Login();
+        loginProcess.setEmail(newUser.getEmail());
+        loginProcess.setNameUser(newUser.getUsername());
+        loginProcess.setPass(newUser.getPassword());
+
+        // Explicitly simulate Cucumber steps clearly
+        loginProcess.theUserIsOnTheLoginPage();
+        loginProcess.theUserHasValidLoginCredentials();
+        loginProcess.theUserEntersValidUsernameAndPassword();
+        loginProcess.clicksOnTheLoginButton();
+        loginProcess.theUserShouldBeRedirectedToTheHomepage();
+        loginProcess.theUserSCookingProfileShouldBeDisplayed();
+    }
+}

@@ -1,0 +1,87 @@
+package cooking_system;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+import static org.junit.Assert.assertTrue;
+
+public class LowStock {
+    private user kitchenManager;
+    Ingredient ingredient = new Ingredient("Tomatoes", 10, 5, 2);
+
+    public LowStock() {
+        kitchenManager = new user("manager@example.com", "password123", "KitchenManager");
+    }
+
+    @Given("the kitchen inventory is being monitored")
+    public void theKitchenInventoryIsBeingMonitored() {
+        System.out.println("Monitoring stock levels for ingredient: " + ingredient.getName());
+    }
+
+    @When("an ingredient’s stock level falls below the minimum threshold")
+    public void anIngredientSStockLevelFallsBelowTheMinimumThreshold() {
+        ingredient.setStockLevel(4); // simulate stock drop
+        if (ingredient.getStockLevel() < ingredient.getMinThreshold()) {
+            kitchenManager.addReminder("Low-stock alert: " + ingredient.getName() + " is below the minimum threshold.");
+        }
+    }
+
+    @Then("the system should send a low-stock alert to the kitchen manager")
+    public void theSystemShouldSendALowStockAlertToTheKitchenManager() {
+        assertTrue("Expected reminder for low stock was not found", kitchenManager.hasPendingReminders());
+        System.out.println("Sending low-stock alert to kitchen manager: " + kitchenManager.getReminders().get(0));
+        kitchenManager.acknowledgeReminder();
+    }
+
+    @Given("an ingredient’s stock level is low")
+    public void anIngredientSStockLevelIsLow() {
+        ingredient.setStockLevel(4);
+        System.out.println("Stock for " + ingredient.getName() + " is low: " + ingredient.getStockLevel());
+    }
+
+    @When("the kitchen manager receives the alert")
+    public void theKitchenManagerReceivesTheAlert() {
+        kitchenManager.addReminder("Reorder suggestion: " + ingredient.getName() + " stock is low.");
+        System.out.println("Kitchen manager received alert for " + ingredient.getName());
+    }
+
+    @Then("the system should provide a suggested reorder quantity and supplier details")
+    public void theSystemShouldProvideASuggestedReorderQuantityAndSupplierDetails() {
+        int suggestedQuantity = ingredient.getMinThreshold() * 2;
+        String supplierInfo = "Supplier XYZ";
+        System.out.println("Suggestion: Order " + suggestedQuantity + " units of " + ingredient.getName() + " from " + supplierInfo);
+        assertTrue("Suggested reorder quantity must be greater than zero", suggestedQuantity > 0);
+    }
+
+    @Given("an ingredient’s stock is critically low")
+    public void anIngredientSStockIsCriticallyLow() {
+        ingredient.setStockLevel(1);
+        System.out.println("Critical stock warning for " + ingredient.getName() + ": " + ingredient.getStockLevel());
+    }
+
+    @When("the system detects an urgent need for restocking")
+    public void theSystemDetectsAnUrgentNeedForRestocking() {
+        if (ingredient.getStockLevel() < ingredient.getCriticalThreshold()) {
+            kitchenManager.addReminder("URGENT: Critical stock warning for " + ingredient.getName() + "!");
+        }
+    }
+
+    @Then("the system should send a high-priority notification to the kitchen manager")
+    public void theSystemShouldSendAHighPriorityNotificationToTheKitchenManager() {
+        assertTrue("Expected high-priority reminder was not found", kitchenManager.hasPendingReminders());
+        System.out.println("HIGH PRIORITY: " + kitchenManager.getReminders().get(0));
+        kitchenManager.acknowledgeReminder();
+    }
+    @When("an ingredients stock level falls below the minimum threshold")
+    public void anIngredientsStockLevelFallsBelowTheMinimumThreshold() {
+        // Simulate stock dropping below the minimum threshold
+        ingredient.setStockLevel(4); // Example stock level < minThreshold (which is 5)
+
+        // If below threshold, add reminder
+        if (ingredient.getStockLevel() < ingredient.getMinThreshold()) {
+            kitchenManager.addReminder("Low-stock alert: " + ingredient.getName() + " is below the minimum threshold.");
+        }
+    }
+
+}

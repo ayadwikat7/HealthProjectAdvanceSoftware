@@ -1,0 +1,39 @@
+package cooking_system;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class Track_available_ingredients {
+ user kitchenmanager=new user("Kitch_"," ","");
+@Given("the kitchen manager is logged into the inventory system")
+public void theKitchenManagerIsLoggedIntoTheInventorySystem() {
+	
+
+}
+@Given("the ingredient stock data is connected to the system in real time")
+public void theIngredientStockDataIsConnectedToTheSystemInRealTime() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("an ingredient quantity is updated \\(e.g. used or received)")
+public void anIngredientQuantityIsUpdatedEGUsedOrReceived() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the system processes the updated quantity")
+public void theSystemProcessesTheUpdatedQuantity() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the updated stock level should be reflected immediately")
+public void theUpdatedStockLevelShouldBeReflectedImmediately() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the kitchen manager should see the current quantity on the dashboard")
+public void theKitchenManagerShouldSeeTheCurrentQuantityOnTheDashboard() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+}

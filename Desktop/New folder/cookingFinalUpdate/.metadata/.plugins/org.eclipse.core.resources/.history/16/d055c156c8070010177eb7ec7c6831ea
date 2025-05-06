@@ -1,0 +1,126 @@
+package cooking_system;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class Al_Assistance {
+    private String dietaryRestrictions;
+    private List<String> availableIngredients = new ArrayList<>();
+    private int timeConstraint;
+    private Recipe bestMatch;
+    private boolean missingInfo = false;
+
+    private List<Recipe> recipeDatabase = new ArrayList<>();
+
+    // ✅ Corrected constructor
+    public Al_Assistance() {
+        recipeDatabase.add(new Recipe("Vegan Pasta", "vegan", List.of("pasta", "tomato", "olive oil"), 30));
+        recipeDatabase.add(new Recipe("Chicken Salad", "none", List.of("chicken", "lettuce", "tomato"), 20));
+        recipeDatabase.add(new Recipe("Vegetable Stir Fry", "vegetarian", List.of("broccoli", "carrot", "soy sauce"), 25));
+    }
+
+    @Given("a user provides their dietary restrictions, available ingredients, and time constraints")
+    public void aUserProvidesTheirDietaryRestrictionsAvailableIngredientsAndTimeConstraints() {
+        dietaryRestrictions = "vegan";
+        availableIngredients.add("pasta");
+        availableIngredients.add("tomato");
+        availableIngredients.add("olive oil");
+        timeConstraint = 30;
+    }
+
+    @When("the AI processes the provided details")
+    public void theAIProcessesTheProvidedDetails() {
+        bestMatch = findBestMatchingRecipe();
+    }
+
+    @Then("it should recommend the best recipe that meets all criteria")
+    public void itShouldRecommendTheBestRecipeThatMeetsAllCriteria() {
+        if (bestMatch != null) {
+            System.out.println("Recommended Recipe: " + bestMatch.getName());
+        } else {
+            System.out.println("No perfect match found.");
+        }
+    }
+
+    @Then("explain why it is the best choice")
+    public void explainWhyItIsTheBestChoice() {
+        if (bestMatch != null) {
+            System.out.println("This recipe meets your dietary restrictions and uses your ingredients.");
+        } else {
+            System.out.println("No perfect recipe found.");
+        }
+    }
+
+    @When("no exact match is available in the database")
+    public void noExactMatchIsAvailableInTheDatabase() {
+        if (bestMatch == null) {
+            System.out.println("AI couldn't find an exact match.");
+        }
+    }
+
+    @Then("the AI should suggest the closest matching recipe")
+    public void theAIShouldSuggestTheClosestMatchingRecipe() {
+        if (bestMatch == null) {
+            bestMatch = findClosestMatchingRecipe();
+        }
+    }
+
+    @Then("indicate any missing or substitutable ingredients")
+    public void indicateAnyMissingOrSubstitutableIngredients() {
+        if (bestMatch != null) {
+            List<String> missingIngredients = bestMatch.getMissingIngredients(availableIngredients);
+            if (!missingIngredients.isEmpty()) {
+                System.out.println("Missing ingredients: " + missingIngredients);
+            }
+        }
+    }
+
+    @Given("a user provides partial information \\(e.g., missing ingredients or time constraints)")
+    public void aUserProvidesPartialInformationEGMissingIngredientsOrTimeConstraints() {
+        availableIngredients.clear();
+        missingInfo = true;
+    }
+
+    @When("the AI detects missing details")
+    public void theAIDetectsMissingDetails() {
+        if (missingInfo) {
+            System.out.println("AI detected missing information.");
+        }
+    }
+
+    @Then("it should prompt the user for clarification")
+    public void itShouldPromptTheUserForClarification() {
+        if (missingInfo) {
+            System.out.println("Please provide more details.");
+        }
+    }
+
+    @Then("adjust its recommendation accordingly")
+    public void adjustItsRecommendationAccordingly() {
+        if (missingInfo) {
+            availableIngredients.add("default ingredient");
+            missingInfo = false;
+        }
+    }
+
+    private Recipe findBestMatchingRecipe() {
+        Optional<Recipe> match = recipeDatabase.stream()
+                .filter(recipe -> recipe.getDietaryRestriction().equalsIgnoreCase(dietaryRestrictions)
+                        && recipe.getIngredients().containsAll(availableIngredients)
+                        && recipe.getTime() <= timeConstraint)
+                .findFirst();
+        return match.orElse(null);
+    }
+
+    private Recipe findClosestMatchingRecipe() {
+        return recipeDatabase.stream()
+                .filter(recipe -> recipe.getDietaryRestriction().equalsIgnoreCase(dietaryRestrictions)
+                        && recipe.getTime() <= timeConstraint)
+                .findFirst().orElse(null);
+    }
+}

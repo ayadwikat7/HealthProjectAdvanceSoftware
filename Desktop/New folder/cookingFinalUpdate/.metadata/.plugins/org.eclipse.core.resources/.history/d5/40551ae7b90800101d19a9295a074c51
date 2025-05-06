@@ -1,0 +1,59 @@
+package cooking_system;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class main {
+    public static void main(String[] args) {
+
+        // ✅ 1. إنشاء المستخدم
+        user newUser = new user("user@email.com", "MyPass123", "UserName");
+
+        // ✅ 2. إنشاء الـ dietary_preferences وربطها بالمستخدم
+        dietary_preferences preferences = new dietary_preferences(
+            "Vegan Plan",
+            dietary_preferences.DietType.VEGAN,
+            dietary_preferences.DietType.NUT_FREE
+        );
+
+        newUser.setDietary(preferences);
+
+        // ✅ 3. إنشاء قوائم المستخدمين (مسجلين + مسجل دخول)
+        ArrayList<user> registeredUsers = new ArrayList<>(Login.Alluser);
+        List<user> loggedUsers = new ArrayList<>();
+        List<dietary_preferences> allDietaryPrefs = new ArrayList<>();
+
+        // نضيف المستخدم إلى المسجلين
+        registeredUsers.add(newUser);
+        Login.Alluser.add(newUser);  // ربط مع Login class
+
+        // ✅ 4. إنشاء storDietary وربط كل الكائنات فيه
+        storDietary storageSystem = new storDietary(
+            preferences,         // المستخدم الحالي وبياناته الغذائية
+            allDietaryPrefs,     // قائمة كل الحميات الغذائية
+            registeredUsers,     // المستخدمين المسجلين
+            loggedUsers,         // المستخدمين المسجلين دخول
+            newUser              // المستخدم الحالي
+        );
+
+        // ✅ 5. محاكاة تسجيل الدخول وإدخال الحمية وتخزينها
+        storageSystem.aCustomerIsLoggedIntoTheSystem();
+        storageSystem.theCustomerNavigatesToTheDietaryPreferencesSection();
+        storageSystem.theCustomerEntersTheirDietaryPreferencesAndAllergies();
+        storageSystem.savesThePreferences();
+        storageSystem.theSystemStoresThePreferencesSuccessfully();
+        storageSystem.theSystemConfirmsThePreferencesAreSaved();
+
+        // ✅ 6. اختبار التوصيات الغذائية
+        storageSystem.aCustomerHasDietaryPreferencesAndAllergiesStoredInTheSystem();
+        storageSystem.theCustomerBrowsesTheMealRecommendations();
+        storageSystem.theSystemSuggestsMealsThatMatchTheCustomerSDietaryPreferences();
+        storageSystem.doesNotSuggestMealsContainingAllergens();
+
+        // ✅ 7. chef يستخدم نفس الـ loggedUser ليشوف بيانات المستخدم
+        storageSystem.aChefIsLoggedIntoTheSystem();
+        storageSystem.theChefNavigatesToTheCustomerPreferencesSection();
+        storageSystem.theChefSelectsACustomerOrder();
+        storageSystem.theChefCanViewTheCustomerSDietaryPreferencesAndAllergies();
+    }
+}

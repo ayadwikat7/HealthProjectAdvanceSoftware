@@ -1,0 +1,12 @@
+package cooking_system;
+
+public class KitchenManager {
+
+    public void receiveLowStockAlert(Ingredient ingredient) {
+        System.out.println("Alert: Stock for " + ingredient.getName() + " is low. Immediate action needed.");
+    }
+
+    public void receiveUrgentStockWarning(Ingredient ingredient) {
+        System.out.println("URGENT: Stock for " + ingredient.getName() + " is critically low. Immediate reorder required.");
+    }
+}

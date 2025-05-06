@@ -1,0 +1,96 @@
+package cooking_system;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class Assigning_Tasks {
+
+    private List<Chef> chefs;
+    private Task task;
+    private user kitchenManager;
+
+    public void AssignTask() {
+        chefs = new ArrayList<>();
+        kitchenManager = new user("manager@example.com", "password123", "KitchenManager");
+    }
+
+    @Given("the kitchen manager accesses the task assignment system")
+    public void theKitchenManagerAccessesTheTaskAssignmentSystem() {
+        System.out.println("Kitchen manager " + kitchenManager.getUsername() + " accesses the task assignment system.");
+        
+        // Add some sample chefs for demonstration
+        chefs.add(new Chef("Chef_Ahmed", "Italian Cuisine"));
+        chefs.add(new Chef("Chef_Sara", "Pastry"));
+    }
+    @When("they assign tasks based on workload and expertise")
+    public void theyAssignTasksBasedOnWorkloadAndExpertise() {
+        task = new Task("Prepare Tiramisu", "Pastry", 60);
+        Chef selectedChef = null;
+
+        for (Chef chef : chefs) {
+            if (chef.isAvailable() && chef.getExpertise().equalsIgnoreCase(task.getExpertise())) {
+                selectedChef = chef;
+                break;
+            }
+        }
+
+        if (selectedChef != null) {
+            selectedChef.assignTask(task);
+            selectedChef.setAvailable(false);
+            System.out.println("Assigned task '" + task.getDescription() + "' to Chef " + selectedChef.getName());
+        } else {
+            System.out.println("No available chef with the required expertise: " + task.getExpertise());
+        }
+    }
+    @Then("the chefs should receive task assignments with details")
+    public void theChefsShouldReceiveTaskAssignmentsWithDetails() {
+        for (Chef chef : chefs) {
+            if (!chef.isAvailable()) {
+                System.out.println("Notification to Chef " + chef.getName() + ": You have been assigned the task '" + task.getDescription() + "' with expected completion time " + task.getExpectedCompletionTime() + " minutes.");
+            }
+        }
+    }
+
+    @Given("a chef is unable to complete their assigned task")
+    public void aChefIsUnableToCompleteTheirAssignedTask() {
+        if (!chefs.isEmpty()) {
+            Chef busyChef = chefs.get(0);
+            busyChef.setAvailable(false);
+            busyChef.removeTask(task);
+            System.out.println("Chef " + busyChef.getName() + " is unable to complete the task '" + task.getDescription() + "'");
+        }
+    }
+
+    @When("the kitchen manager reassigns the task")
+    public void theKitchenManagerReassignsTheTask() {
+        Chef reassignedChef = null;
+
+        for (Chef chef : chefs) {
+            if (chef.isAvailable()) {
+                reassignedChef = chef;
+                break;
+            }
+        }
+
+        if (reassignedChef != null) {
+            reassignedChef.assignTask(task);
+            reassignedChef.setAvailable(false);
+            System.out.println("Task '" + task.getDescription() + "' reassigned to Chef " + reassignedChef.getName());
+        } else {
+            System.out.println("No available chefs for reassignment.");
+        }
+    }
+
+    @Then("another available chef should receive the new assignment")
+    public void anotherAvailableChefShouldReceiveTheNewAssignment() {
+        for (Chef chef : chefs) {
+            if (!chef.isAvailable()) {
+                System.out.println("Notification to Chef " + chef.getName() + ": You have been reassigned to task '" + task.getDescription() + "'");
+            }
+        }
+    }
+}

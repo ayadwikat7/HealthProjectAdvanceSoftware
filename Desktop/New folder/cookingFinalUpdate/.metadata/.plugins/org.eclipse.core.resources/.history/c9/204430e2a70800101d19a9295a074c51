@@ -1,0 +1,31 @@
+package cooking_system;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class main {
+    public static void main(String[] args) {
+        // إنشاء كائن dietary_preferences مع اسم ونوع الحمية
+        dietary_preferences diet = new dietary_preferences("Vegan Preference", 
+                                                           dietary_preferences.DietType.VEGAN,
+                                                           dietary_preferences.DietType.GLUTEN_FREE);
+
+        // قائمة بالأنظمة الغذائية لكل المستخدمين
+        List<dietary_preferences> allUsersDiet = new ArrayList<>();
+        allUsersDiet.add(diet);
+
+        // مستخدمين مسجلين
+        ArrayList<user> registeredUsers = new ArrayList<>();
+        registeredUsers.add(new user("email1@example.com", "pass123", "user1"));
+
+        // مستخدمين مسجلين دخول
+        List<user> loggedUsers = new ArrayList<>();
+        loggedUsers.add(new user("email2@example.com", "pass456", "user2"));
+
+        // مستخدم جديد
+        user newUser = new user("email3@example.com", "pass789", "user3");
+
+        // إنشاء كائن من storDietary
+        storDietary t = new storDietary(diet, allUsersDiet, registeredUsers, loggedUsers, newUser);
+    }
+}

@@ -1,0 +1,59 @@
+package cooking_system;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
+import java.util.Date;
+import java.util.List;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class Track_Post_order {
+	private user customer = new user("customer@example.com", "pass", "John");
+	 private List<Order> displayedOrders;
+	@Given("the customer has placed previous meal orders")
+	public void theCustomerHasPlacedPreviousMealOrders() {	
+		customer.addOrder(new Order("Shawarma Plate", new Date(), 9.99));
+        customer.addOrder(new Order("Chicken Caesar Salad", new Date(), 7.50));
+        assertFalse("Customer should have order history.", customer.getOrderHistory().isEmpty());
+	}
+	@When("the customer navigates to the {string} page")
+	public void theCustomerNavigatesToThePage(String page) {
+		if (page.equalsIgnoreCase("Order History")) {
+            displayedOrders = customer.getOrderHistory();
+        }
+	    System.out.println("Welcome Dear "+customer.getUsername()+"You are in previous meal orders");
+	}
+	@Then("the system should display a list of past meal orders")
+	public void theSystemShouldDisplayAListOfPastMealOrders() {
+		 for (Order order : displayedOrders) {
+	            System.out.println(order);
+	        }
+	        assertTrue("Orders should be displayed.", displayedOrders.size() > 0);
+	}
+	@Then("each order should show the date, meal name, and price")
+	public void eachOrderShouldShowTheDateMealNameAndPrice() {
+		 for (Order order : displayedOrders) {
+	            assertNotNull(order.getMealName());
+	            assertNotNull(order.getDate());
+	            assertTrue(order.getPrice() > 0);
+	        }
+	}
+	@Then("the customer should be able to reorder a meal from the list")
+	public void theCustomerShouldBeAbleToReorderAMealFromTheList() {
+		int initialSize = customer.getOrderHistory().size();
+
+	    for (int i = 0; i < initialSize; i++) {
+	        customer.reorderMeal(i);
+	    }
+
+	    int finalSize = customer.getOrderHistory().size();
+
+	    assertEquals(initialSize * 2, finalSize);
+	}
+
+}

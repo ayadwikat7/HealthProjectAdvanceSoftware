@@ -1,0 +1,60 @@
+package cooking_system;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Chef {
+
+    private String name;
+    private String expertise;
+    private boolean available;
+    private List<Task> assignedTasks;
+
+    public Chef(String name, String expertise) {
+        this.name = name;
+        this.expertise = expertise;
+        this.available = true;
+        this.assignedTasks = new ArrayList<>();
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getExpertise() {
+        return expertise;
+    }
+
+    public boolean isAvailable() {
+        return available;
+    }
+
+    public void setAvailable(boolean available) {
+        this.available = available;
+    }
+
+    public void assignTask(Task task) {
+        assignedTasks.add(task);
+    }
+
+    public void removeTask(Task task) {
+        assignedTasks.remove(task);
+    }
+    public boolean approveSubstitution(String originalIngredient, String suggestedAlternative) {
+        System.out.println("Chef " + name + " reviews substitution: " + originalIngredient + " -> " + suggestedAlternative);
+
+        // Simulate logic; approve or reject based on ingredient or personal criteria
+        // You can add rules here if you want more complexity
+        return true;  // Always approve for now
+    }
+
+	public void setName(String name2) {
+		name=name2;
+		
+	}
+
+
+	
+
+
+}

@@ -1,0 +1,20 @@
+@inventory @restocking
+Feature: Track available ingredients and suggest restocking  
+  I want to use this template for my feature file
+
+  @real_time_tracking
+  Scenario: Monitor ingredient stock levels in real time  
+    Given the kitchen manager is logged into the inventory system  
+    And the ingredient stock data is connected to the system in real time  
+    When an ingredient quantity is updated (e.g. used or received)  
+    And the system processes the updated quantity  
+    Then the updated stock level should be reflected immediately  
+    And the kitchen manager should see the current quantity on the dashboard
+
+  @auto_restock_suggestion
+  Scenario: Automatically suggest restocking when ingredients are low  
+    Given the system monitors minimum threshold levels for each ingredient  
+    And an ingredient stock level falls below its defined threshold  
+    When the system checks the ingredient status  
+    Then the system should generate a restocking suggestion  
+    And notify the kitchen manager with the ingredient name and quantity to reorder

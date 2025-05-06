@@ -1,0 +1,33 @@
+package cooking_system;
+
+public class main {
+    public static void main(String[] args) {
+        user newUser = new user("user@email.com", "78A#20M", "ayaDwikat");
+
+        // Explicitly register the user clearly
+        signup enterUser = new signup();
+        signup.getRegisteredUsers().add(newUser); // directly add to static list
+
+        // Setup dietary preferences (optional)
+        dietary_preferences preferences = new dietary_preferences(
+            "Vegan Plan",
+            dietary_preferences.DietType.VEGAN,
+            dietary_preferences.DietType.NUT_FREE
+        );
+        newUser.setDietary(preferences);
+
+        // Start Login Process
+        Login loginProcess = new Login();
+        loginProcess.setEmail(newUser.getEmail());
+        loginProcess.setNameUser(newUser.getUsername());
+        loginProcess.setPass(newUser.getPassword());
+
+        // Explicitly simulate Cucumber steps clearly
+        loginProcess.theUserIsOnTheLoginPage();
+        loginProcess.theUserHasValidLoginCredentials();
+        loginProcess.theUserEntersValidUsernameAndPassword();
+        loginProcess.clicksOnTheLoginButton();
+        loginProcess.theUserShouldBeRedirectedToTheHomepage();
+        loginProcess.theUserSCookingProfileShouldBeDisplayed();
+    }
+}

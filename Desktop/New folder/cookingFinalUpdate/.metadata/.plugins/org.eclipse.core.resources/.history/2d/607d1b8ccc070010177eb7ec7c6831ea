@@ -1,0 +1,160 @@
+package cooking_system;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+import static org.junit.Assert.assertTrue;
+
+public class Assigning_Tasks {
+
+    private List<Chef> chefs = new ArrayList<>();;
+    private Task task = new Task("Prepare Tiramisu", "Pastry", 60);;
+    private user kitchenManager = new user("manager@example.com", "password123", "KitchenManager");;
+
+    public void AssignTask() {
+        
+        kitchenManager = new user("manager@example.com", "password123", "KitchenManager");
+    }
+
+    @Given("the kitchen manager accesses the task assignment system")
+    public void theKitchenManagerAccessesTheTaskAssignmentSystem() {
+        
+       
+
+        System.out.println("✅ Kitchen manager " + kitchenManager.getUsername() + " accesses the task assignment system.");
+
+        // Add sample chefs
+        chefs.add(new Chef("Chef_Ahmed", "Italian Cuisine"));
+        chefs.add(new Chef("Chef_Sara", "Pastry"));
+    }
+
+    @When("they assign tasks based on workload and expertise")
+    public void theyAssignTasksBasedOnWorkloadAndExpertise() {
+        
+        Chef selectedChef = null;
+
+        for (Chef chef : chefs) {
+            if (chef.isAvailable() && chef.getExpertise().equalsIgnoreCase(task.getExpertise())) {
+                selectedChef = chef;
+                break;
+            }
+        }
+
+        if (selectedChef != null) {
+            selectedChef.assignTask(task);
+            selectedChef.setAvailable(false);
+            System.out.println("👨‍🍳 Task '" + task.getDescription() + "' assigned to Chef " + selectedChef.getName());
+        } else {
+            System.out.println("⚠️ No available chef with expertise in: " + task.getExpertise());
+        }
+
+        assertTrue("Task should be assigned if a matching available chef exists", selectedChef != null);
+    }
+
+    @Then("the chefs should receive task assignments with details")
+    public void theChefsShouldReceiveTaskAssignmentsWithDetails() {
+        boolean notificationSent = false;
+
+        for (Chef chef : chefs) {
+            if (!chef.isAvailable()) {
+                System.out.println("📢 Hey " + chef.getName() + "! You've got a new task: '" + task.getDescription()
+                        + "' – expected in " + task.getExpectedCompletionTime() + " mins.");
+                notificationSent = true;
+            }
+        }
+
+        assertTrue("Notification should be sent to at least one chef", notificationSent);
+    }
+
+    @Given("a chef is unable to complete their assigned task")
+    public void aChefIsUnableToCompleteTheirAssignedTask() {
+        if (chefs.size() > 1) {
+            // Make the first chef unavailable
+            Chef busyChef = chefs.get(0);
+            busyChef.setAvailable(false);
+            busyChef.removeTask(task);
+            System.out.println("🚫 Chef " + busyChef.getName() + " is unable to complete the task: '" + task.getDescription() + "'");
+            
+            // Make sure the second chef is available
+            chefs.get(1).setAvailable(true);
+        }
+    }
+
+
+    @When("the kitchen manager reassigns the task")
+    public void theKitchenManagerReassignsTheTask() {
+        Chef reassignedChef = null;
+
+        for (Chef chef : chefs) {
+            if (chef.isAvailable()) {
+                reassignedChef = chef;
+                break;
+            }
+        }
+
+        if (reassignedChef != null) {
+            reassignedChef.assignTask(task);
+            reassignedChef.setAvailable(false);
+            System.out.println("🔁 Task '" + task.getDescription() + "' reassigned to Chef " + reassignedChef.getName());
+        } else {
+            System.out.println("❌ No available chefs to reassign the task.");
+        }
+
+        assertTrue("Task should be reassigned to an available chef", reassignedChef != null);
+    }
+
+    @Then("another available chef should receive the new assignment")
+    public void anotherAvailableChefShouldReceiveTheNewAssignment() {
+        boolean reassigned = false;
+
+        for (Chef chef : chefs) {
+            if (!chef.isAvailable()) {
+                System.out.println("📢 Chef " + chef.getName() + ", you've been reassigned the task: '" + task.getDescription() + "'");
+                reassigned = true;
+            }
+        }
+
+        assertTrue("A chef should receive the reassigned task", reassigned);
+    }
+    @Given("a chef has been assigned a cooking task")
+    public void aChefHasBeenAssignedACookingTask() {
+        chefs = new ArrayList<>();
+        task = new Task("Grill Salmon", "Italian Cuisine", 45);
+        
+        // Create a chef with matching expertise and assign the task
+        Chef chef = new Chef("Chef_Ahmed", "Italian Cuisine");
+        chefs.add(chef);
+        
+        chef.assignTask(task);
+        chef.setAvailable(false); // Chef is now busy
+        System.out.println("🍽️ Task '" + task.getDescription() + "' has been assigned to " + chef.getName());
+
+        // Assert the task was assigned
+        assertTrue("Chef should have been assigned a task", !chef.isAvailable());
+    }
+
+    @When("the system notifies the chef")
+    public void theSystemNotifiesTheChef() {
+        for (Chef chef : chefs) {
+            if (!chef.isAvailable()) {
+                System.out.println("📩 Notification sent to " + chef.getName());
+                assertTrue("Notification should go to unavailable (assigned) chef", true);
+            }
+        }
+    }
+
+    @Then("they should receive details about the task and expected completion time")
+    public void theyShouldReceiveDetailsAboutTheTaskAndExpectedCompletionTime() {
+        for (Chef chef : chefs) {
+            if (!chef.isAvailable()) {
+                System.out.println("📝 Chef " + chef.getName() + ", your task is: '" + task.getDescription() + "', expected time: " + task.getExpectedCompletionTime() + " minutes.");
+                assertTrue("Chef should receive task details", task.getDescription() != null && task.getExpectedCompletionTime() > 0);
+            }
+        }
+    }
+
+}

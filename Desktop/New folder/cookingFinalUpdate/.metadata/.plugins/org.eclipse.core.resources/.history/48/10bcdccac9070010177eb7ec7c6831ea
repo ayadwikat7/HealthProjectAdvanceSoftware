@@ -1,0 +1,36 @@
+package cooking_system;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class Assigning_Tasks {
+
+    private List<Chef> chefs;
+    private Task task;
+    private user kitchenManager;
+
+    public AssignTask() {
+        chefs = new ArrayList<>();
+        kitchenManager = new user("manager@example.com", "password123", "KitchenManager");
+    }
+
+    @Given("the kitchen manager accesses the task assignment system")
+    public void theKitchenManagerAccessesTheTaskAssignmentSystem() {
+        System.out.println("Kitchen manager " + kitchenManager.getUsername() + " accesses the task assignment system.");
+        
+        // Add some sample chefs for demonstration
+        chefs.add(new Chef("Chef_Ahmed", "Italian Cuisine"));
+        chefs.add(new Chef("Chef_Sara", "Pastry"));
+    }
+	@When("they assign tasks based on workload and expertise")
+	public void theyAssignTasksBasedOnWorkloadAndExpertise() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("the chefs should receive task assignments with details")
+	public void theChefsShouldReceiveTaskAssignmentsWithDetails() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+}

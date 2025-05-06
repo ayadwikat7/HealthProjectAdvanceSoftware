@@ -1,0 +1,30 @@
+package cooking_system;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class Al_Assistance {
+	@Given("a user provides their dietary restrictions, available ingredients, and time constraints")
+	public void aUserProvidesTheirDietaryRestrictionsAvailableIngredientsAndTimeConstraints() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@When("the AI processes the provided details")
+	public void theAIProcessesTheProvidedDetails() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("it should recommend the best recipe that meets all criteria")
+	public void itShouldRecommendTheBestRecipeThatMeetsAllCriteria() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+	@Then("explain why it is the best choice")
+	public void explainWhyItIsTheBestChoice() {
+	    // Write code here that turns the phrase above into concrete actions
+	    throw new io.cucumber.java.PendingException();
+	}
+
+
+}
