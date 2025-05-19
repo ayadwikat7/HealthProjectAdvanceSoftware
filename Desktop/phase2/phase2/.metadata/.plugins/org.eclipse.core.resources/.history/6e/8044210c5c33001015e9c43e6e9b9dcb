@@ -1,0 +1,70 @@
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class signup {
+
+    String message = "";
+
+    @Given("the system is running")
+    public void theSystemIsRunning() {
+        // Resetting the user list before every test
+        dataBase.usersRegList.clear();
+        message = "";
+    }
+
+    @Given("an account already exists with email {string}")
+    public void anAccountAlreadyExistsWithEmail(String email) {
+        user existingUser = new user();
+        existingUser.setEmail(email);
+        existingUser.setPassword("default123");
+        dataBase.usersRegList.add(existingUser);
+    }
+
+    @When("I enter signup details with email {string} and password {string}")
+    public void iEnterSignupDetailsWithEmailAndPassword(String email, String password) {
+        // Check email format
+        if (email == null || !email.contains("@")) {
+            message = "Invalid email format";
+            return;
+        }
+
+        // Check password length
+        if (password == null || password.length() < 6) {
+            message = "Password must be at least 6 characters";
+            return;
+        }
+
+        // Check if email already exists
+        for (user u : dataBase.usersRegList) {
+            if (u.getEmail().equals(email)) {
+                message = "Email already registered";
+                return;
+            }
+        }
+
+        // Create new user
+        user newUser = new user();
+        newUser.setEmail(email);
+        newUser.setPassword(password);
+
+        dataBase.usersnew = newUser;
+        dataBase.usersRegList.add(newUser);
+
+        message = "Signup successful";
+    }
+
+    @Then("the account should be created successfully")
+    public void theAccountShouldBeCreatedSuccessfully() {
+        assertNotNull("be not null",dataBase.usersnew);
+        assertTrue("suscfull",dataBase.usersRegList.contains(dataBase.usersnew));
+    }
+
+    @Then("I should see a message {string}")
+    public void iShouldSeeAMessage(String expectedMessage) {
+        assertEquals("",expectedMessage, message);
+    }
+}

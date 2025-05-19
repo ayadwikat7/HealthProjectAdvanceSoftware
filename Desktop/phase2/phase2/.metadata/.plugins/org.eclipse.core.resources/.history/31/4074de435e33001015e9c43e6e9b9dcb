@@ -1,0 +1,12 @@
+package cooking_system;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class dataBase {
+	static user usersnew = new user();
+	  static List<user> usersRegList = new ArrayList<>();
+	  static List<user> AllLogedUser = new ArrayList<>();
+	  
+	  static user LogedIn;
+}

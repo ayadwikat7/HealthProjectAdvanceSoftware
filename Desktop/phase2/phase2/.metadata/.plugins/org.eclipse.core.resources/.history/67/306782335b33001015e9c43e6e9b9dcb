@@ -1,0 +1,28 @@
+@signup
+Feature: User Signup
+  As a new user, I want to sign up so that I can access my account.
+
+  @valid_signup
+  Scenario: Successful user signup
+    Given I am on the signup page
+    And I enter a valid email and password
+    And I confirm the password
+    When I submit the signup form
+    And I should be redirected to the homepage
+
+  @invalid_signup
+  Scenario Outline: Unsuccessful user signup due to invalid input
+    Given I am on the signup page
+   When I enter an "user@email.com" and "78A#20M"
+    And I submit the signup form
+   Then I should see an error message for "invalid email format"
+
+
+
+  @existing_user
+  Scenario: Signup with an already registered email
+    Given I am on the signup page
+    And I enter an already registered email
+    And I enter a valid password
+    When I submit the signup form
+    Then I should see an error message for existing user

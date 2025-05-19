@@ -1,0 +1,25 @@
+package cooking_system;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+public class dataBase {
+    public static user usersnew = new user();
+    public static List<user> usersRegList = new ArrayList<>();
+    public static List<user> AllLogedUser = new ArrayList<>();
+    public static user LogedIn;
+
+    // NEW shared Chef and Task
+    public static Chef sharedChef;
+    public static Task sharedTask;
+    public static List<String> invoices = new ArrayList<>();
+    public static boolean isAdminLoggedIn = false;
+    public static List<String> suggestedAlternatives = new ArrayList<>();
+    public static List<String> selectedIngredients = Arrays.asList("Milk", "Egg", "Flour", "Peanut Butter");
+    public static List<String> dietaryRestrictedIngredients = Arrays.asList("Peanut Butter");
+    public static KitchenManager kitchenManager;
+    public static Ingredient ingredient;
+
+}
+

@@ -1,0 +1,91 @@
+package cooking_system;
+
+import java.util.*;
+
+public class dietary_preferences {
+
+    private String nameDietaryPreferences;
+
+    public enum DietType {
+        VEGAN,
+        VEGETARIAN,
+        GLUTEN_FREE,
+        NUT_FREE,
+        DAIRY_FREE
+    }
+
+    private Set<DietType> userRestrictions;
+
+    private static final Map<String, List<DietType>> ingredientRestrictions;
+    private static final Map<String, String> ingredientSubstitutes;
+
+    static {
+        Map<String, List<DietType>> restrictions = new HashMap<>();
+        restrictions.put("Milk", Arrays.asList(DietType.VEGAN, DietType.DAIRY_FREE));
+        restrictions.put("Egg", Arrays.asList(DietType.VEGAN));
+        restrictions.put("Flour", Collections.emptyList());
+        restrictions.put("Peanut Butter", Arrays.asList(DietType.NUT_FREE));
+        restrictions.put("Wheat Flour", Arrays.asList(DietType.GLUTEN_FREE));
+        restrictions.put("Cheese", Arrays.asList(DietType.VEGAN, DietType.DAIRY_FREE));
+        ingredientRestrictions = Collections.unmodifiableMap(restrictions);
+
+        Map<String, String> substitutes = new HashMap<>();
+        substitutes.put("Milk", "Soy Milk");
+        substitutes.put("Egg", "Flaxseed Meal");
+        substitutes.put("Peanut Butter", "Sunflower Seed Butter");
+        substitutes.put("Wheat Flour", "Almond Flour");
+        substitutes.put("Cheese", "Vegan Cheese");
+        ingredientSubstitutes = Collections.unmodifiableMap(substitutes);
+    }
+
+    public dietary_preferences(String nameDietaryPreferences, DietType... restrictions) {
+        this.nameDietaryPreferences = nameDietaryPreferences;
+        this.userRestrictions = new HashSet<>(Arrays.asList(restrictions));
+    }
+
+    public String getNameDietaryPreferences() {
+        return nameDietaryPreferences;
+    }
+
+    public void setNameDietaryPreferences(String nameDietaryPreferences) {
+        this.nameDietaryPreferences = nameDietaryPreferences;
+    }
+
+    public Set<DietType> getUserRestrictions() {
+        return userRestrictions;
+    }
+
+    public void addRestriction(DietType restriction) {
+        userRestrictions.add(restriction);
+    }
+
+    public boolean isIngredientAllowed(String ingredient) {
+        List<DietType> restrictedFor = ingredientRestrictions.getOrDefault(ingredient, Collections.emptyList());
+        for (DietType userRestriction : userRestrictions) {
+            if (restrictedFor.contains(userRestriction)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public String suggestAlternative(String ingredient) {
+        if (!isIngredientAllowed(ingredient)) {
+            return ingredientSubstitutes.getOrDefault(ingredient, "Generic Substitute");
+        }
+        return "No alternative needed, ingredient allowed.";
+    }
+
+    public void printUserPreferences() {
+        System.out.println("Named Dietary Preference: " + nameDietaryPreferences);
+        if (userRestrictions.isEmpty()) {
+            System.out.println("No specific dietary restrictions.");
+        } else {
+            System.out.println("Dietary Restrictions: " + userRestrictions);
+        }
+    }
+
+    public DietType getPrimaryDietType() {
+        return userRestrictions.isEmpty() ? null : userRestrictions.iterator().next();
+    }
+}

@@ -1,0 +1,25 @@
+Feature: User Signup
+
+
+
+  Background:
+    Given the system is running
+
+  Scenario: Successful signup with valid email and password
+    When I enter signup details with email "newuser@example.com" and password "secure123"
+    Then the account should be created successfully
+    Then I should see a signup message "Signup successful"
+
+
+  Scenario: Signup fails with invalid email format
+    When I enter signup details with email "invalidemail" and password "secure123"
+    Then I should see a message "Invalid email format"
+
+  Scenario: Signup fails with short password
+    When I enter signup details with email "user@example.com" and password "123"
+    Then I should see a message "Password must be at least 6 characters"
+
+  Scenario: Signup fails with already registered email
+    Given an account already exists with email "existing@example.com"
+    When I enter signup details with email "existing@example.com" and password "newpassword123"
+    Then I should see a message "Email already registered"

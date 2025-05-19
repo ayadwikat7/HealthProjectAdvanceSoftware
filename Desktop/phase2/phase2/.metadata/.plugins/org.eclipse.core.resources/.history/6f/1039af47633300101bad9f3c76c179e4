@@ -1,0 +1,111 @@
+package cooking_system;
+
+import io.cucumber.java.en.*;
+
+import java.util.*;
+
+import static org.junit.Assert.*;
+
+public class Ai {
+
+    private static class Recipe {
+        String name;
+        List<String> ingredients;
+        int time;
+        boolean isVegan;
+
+        public Recipe(String name, List<String> ingredients, int time, boolean isVegan) {
+            this.name = name;
+            this.ingredients = ingredients;
+            this.time = time;
+            this.isVegan = isVegan;
+        }
+    }
+
+    private final List<Recipe> recipeDatabase = Arrays.asList(
+        new Recipe("Spaghetti with Tomato Sauce", Arrays.asList("Tomatoes", "pasta", "basil", "olive oil"), 25, true),
+        new Recipe("Tomato Basil Soup", Arrays.asList("Tomatoes", "basil", "garlic"), 40, true),
+        new Recipe("Vegan Pesto Pasta", Arrays.asList("basil", "pasta", "olive oil", "garlic"), 20, true)
+    );
+
+    private List<String> userIngredients;
+    private int userMaxTime;
+    private dietary_preferences.DietType userDiet = null;
+    private String recommendedRecipe = "";
+
+    @Given("the user has dietary restrictions: Vegan")
+    public void theUserHasDietaryRestrictionsVegan() {
+        userDiet = dietary_preferences.DietType.VEGAN;
+        dataBase.activeDietaryPreference = new dietary_preferences("Vegan", userDiet);
+    }
+
+    @Given("the user has available ingredients: Tomatoes, basil, pasta")
+    public void theUserHasAvailableIngredientsTomatoesBasilPasta() {
+        userIngredients = Arrays.asList("Tomatoes", "basil", "pasta");
+    }
+
+    @Given("the user has only {int} minutes to cook")
+    public void theUserHasOnlyMinutesToCook(Integer time) {
+        userMaxTime = time;
+    }
+
+    @When("the AI assistant is asked to recommend a recipe")
+    public void theAIAssistantIsAskedToRecommendARecipe() {
+        for (Recipe recipe : recipeDatabase) {
+            if (recipe.time > userMaxTime) continue;
+            if (userDiet != null && !recipe.isVegan) continue;
+
+            if (userIngredients.containsAll(recipe.ingredients)) {
+                recommendedRecipe = recipe.name;
+                return;
+            }
+        }
+
+        // fallback: recommend first matching even if not all ingredients
+        for (Recipe recipe : recipeDatabase) {
+            if (recipe.time <= userMaxTime && recipe.isVegan) {
+                recommendedRecipe = recipe.name;
+                return;
+            }
+        }
+
+        recommendedRecipe = "No suitable recipe found.";
+    }
+
+    @Then("the AI should recommend {string}")
+    public void theAIShouldRecommend(String expected) {
+        assertEquals(expected, recommendedRecipe);
+    }
+    @When("the AI assistant evaluates all recipes")
+    public void theAIAssistantEvaluatesAllRecipes() {
+        // هذه الخطوة مشابهة تمامًا لـ التوصية لكن لا توقف على أول وصفة مناسبة، بل تفحص الكل
+        for (Recipe recipe : recipeDatabase) {
+            if (recipe.time <= userMaxTime &&
+                recipe.isVegan &&
+                userIngredients.containsAll(recipe.ingredients)) {
+                recommendedRecipe = recipe.name;
+                return;
+            }
+        }
+
+        // fallback
+        for (Recipe recipe : recipeDatabase) {
+            if (recipe.time <= userMaxTime && recipe.isVegan) {
+                recommendedRecipe = recipe.name;
+                return;
+            }
+        }
+
+        recommendedRecipe = "No suitable recipe found.";
+    }
+
+    @Then("the recipe {string} should not be recommended")
+    public void theRecipeShouldNotBeRecommended(String recipeName) {
+        assertNotEquals("AI should not recommend the recipe: " + recipeName, recipeName, recommendedRecipe);
+    }
+    @Given("the user has available ingredients: basil, pasta")
+    public void theUserHasAvailableIngredientsBasilPasta() {
+        userIngredients = Arrays.asList("basil", "pasta");
+    }
+
+}

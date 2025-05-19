@@ -1,0 +1,89 @@
+package cooking_system;
+
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+import static org.junit.Assert.assertTrue;
+
+import java.time.LocalDateTime;
+
+public class GenerateInvoices {
+
+    private String currentInvoice = "";
+    private boolean transactionConfirmed = false;
+    private String selectedOption = "";
+    private String selectedPeriod = "";
+
+    @Given("a customer has completed a purchase")
+    public void aCustomerHasCompletedAPurchase() {
+        assertTrue(" No logged in customer found.", dataBase.LogedIn != null);
+        System.out.println("✅ Purchase completed by customer: " + dataBase.LogedIn.getEmail());
+    }
+
+    @When("the transaction is confirmed")
+    public void theTransactionIsConfirmed() {
+        transactionConfirmed = true;
+        System.out.println("✅ Transaction confirmed.");
+    }
+
+    @Then("the system should generate an invoice")
+    public void theSystemShouldGenerateAnInvoice() {
+        if (transactionConfirmed && dataBase.LogedIn != null) {
+            currentInvoice = "INVOICE-" + LocalDateTime.now() +
+                    "\nAmount: $45.00\nStatus: Paid\nCustomer: " + dataBase.LogedIn.getEmail();
+            dataBase.invoices.add(currentInvoice);
+            System.out.println("🧾 Invoice generated:\n" + currentInvoice);
+        } else {
+            System.out.println("❌ Transaction not confirmed or no customer. Cannot generate invoice.");
+        }
+    }
+
+    @Then("the invoice should be sent to the customer's email")
+    public void theInvoiceShouldBeSentToTheCustomerSEmail() {
+        if (currentInvoice != null && dataBase.LogedIn != null) {
+            System.out.println("📧 Invoice sent to " + dataBase.LogedIn.getEmail() + ":\n" + currentInvoice);
+        } else {
+            System.out.println("❌ No invoice available to send.");
+        }
+    }
+
+    @Given("I am logged in as a system administrator")
+    public void iAmLoggedInAsASystemAdministrator() {
+        dataBase.isAdminLoggedIn = true;
+        System.out.println("🛠️ Administrator logged in.");
+    }
+
+    @When("I select the {string} option for a specific time period")
+    public void iSelectTheOptionForASpecificTimePeriod(String option) {
+        if (!dataBase.isAdminLoggedIn) {
+            System.out.println("❌ Access denied. Please log in as administrator.");
+            return;
+        }
+        selectedOption = option;
+        selectedPeriod = "Last 30 Days"; // Placeholder
+        System.out.println("📊 Selected report option: " + selectedOption + " for " + selectedPeriod);
+    }
+
+    @Then("the system should generate the financial report")
+    public void theSystemShouldGenerateTheFinancialReport() {
+        if (!dataBase.isAdminLoggedIn || selectedOption.isEmpty()) {
+            System.out.println("❌ Cannot generate report. Missing login or selection.");
+            return;
+        }
+
+        System.out.println("------ 📈 Financial Report ------");
+        System.out.println("Report Type: " + selectedOption);
+        System.out.println("Time Period: " + selectedPeriod);
+        System.out.println("Total Invoices: " + dataBase.invoices.size());
+        System.out.println("Total Revenue: $" + (dataBase.invoices.size() * 45));
+        System.out.println("--------------------------------");
+    }
+
+    @Then("the report should include revenue details and performance metrics")
+    public void theReportShouldIncludeRevenueDetailsAndPerformanceMetrics() {
+        System.out.println("💰 Revenue per Invoice: $45.00");
+        System.out.println("📅 Avg Revenue/Day (approx.): $" + (dataBase.invoices.size() * 45 / 30));
+        System.out.println("✅ System performance is optimal. No delays or failures reported.");
+    }
+}

@@ -1,0 +1,9 @@
+package cooking_system;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class dataBase {
+    public static user usersnew = null;  // المستخدم الجديد
+    public static List<user> usersRegList = new ArrayList<>();  // جميع المستخدمين المسجلين
+}

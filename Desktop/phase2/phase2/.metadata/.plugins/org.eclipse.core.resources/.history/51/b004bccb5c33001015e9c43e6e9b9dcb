@@ -1,0 +1,22 @@
+@Tag
+Feature: AI Recipe Recommendation Assistant  
+  @RecipeRecommendation  
+  Scenario: AI suggests the best recipe based on user preferences  
+    Given a user provides their dietary restrictions, available ingredients, and time constraints  
+    When the AI processes the provided details  
+    Then it should recommend the best recipe that meets all criteria  
+    And explain why it is the best choice  
+
+  @AlternativeRecipe  
+  Scenario: AI provides an alternative if no perfect match is found  
+    Given a user provides their dietary restrictions, available ingredients, and time constraints  
+    When no exact match is available in the database  
+    Then the AI should suggest the closest matching recipe  
+    And indicate any missing or substitutable ingredients  
+
+  @UserClarification  
+  Scenario: AI asks for clarification if input is incomplete  
+    Given a user provides partial information (e.g., missing ingredients or time constraints)  
+    When the AI detects missing details  
+    Then it should prompt the user for clarification  
+    And adjust its recommendation accordingly  
