@@ -18,10 +18,10 @@ public class Assigning_Tasks {
     public void theKitchenManagerAccessesTheTaskAssignmentSystem() {
     	
         System.out.println(" Kitchen manager " + dataBase.kitchenManager.getUsername() + " accesses the task assignment system.");
-        Scanner scanner = new Scanner(System.in);
+     //   Scanner scanner = new Scanner(System.in);
         dataBase.chefs.add(new Chef("Chef_Ahmed", "Italian Cuisine"));
         dataBase.chefs.add(new Chef("Chef_Sara", "Pastry"));
-        System.out.print("Enter number of chefs to add: ");
+       /* System.out.print("Enter number of chefs to add: ");
         int numChefs = Integer.parseInt(scanner.nextLine());
 
         List<String> expertises = dataBase.expertises;
@@ -53,7 +53,7 @@ public class Assigning_Tasks {
             dataBase.chefs.add(newChef);
 
             System.out.println("Added Chef: " + name + " (" + selectedExpertise + ")");
-    }
+    }*/
     }
 
     @When("they assign tasks based on workload and expertise")

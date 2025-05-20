@@ -1,8 +1,8 @@
-package cooking_system;
+//package cooking_system;
 
-import java.util.*;
+//import java.util.*;
 
-public class main {
+/*public class main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         enterToSystem(scanner);
@@ -239,4 +239,4 @@ public class main {
         invoice.theInvoiceShouldBeSentToTheCustomerSEmail();
         System.out.println("\n Invoice scenario completed.\n");
     }
-}
+}*/
