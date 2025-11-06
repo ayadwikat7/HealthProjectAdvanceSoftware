@@ -1,0 +1,58 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\hp\\Desktop\\HealthAdvance\\HealthProjectAdvanceSoftware-main\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{0B1C14E3-56ED-4ED9-99ED-BEEDA65A0E64}|HealthAidAPI.csproj|c:\\users\\hp\\desktop\\healthadvance\\healthprojectadvancesoftware-main\\controllers\\nogcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0B1C14E3-56ED-4ED9-99ED-BEEDA65A0E64}|HealthAidAPI.csproj|solutionrelative:controllers\\nogcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0B1C14E3-56ED-4ED9-99ED-BEEDA65A0E64}|HealthAidAPI.csproj|c:\\users\\hp\\desktop\\healthadvance\\healthprojectadvancesoftware-main\\models\\ngo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0B1C14E3-56ED-4ED9-99ED-BEEDA65A0E64}|HealthAidAPI.csproj|solutionrelative:models\\ngo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "NGO.cs",
+              "DocumentMoniker": "C:\\Users\\hp\\Desktop\\HealthAdvance\\HealthProjectAdvanceSoftware-main\\Models\\NGO.cs",
+              "RelativeDocumentMoniker": "Models\\NGO.cs",
+              "ToolTip": "C:\\Users\\hp\\Desktop\\HealthAdvance\\HealthProjectAdvanceSoftware-main\\Models\\NGO.cs",
+              "RelativeToolTip": "Models\\NGO.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-06T16:14:55.792Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "NOGController.cs",
+              "DocumentMoniker": "C:\\Users\\hp\\Desktop\\HealthAdvance\\HealthProjectAdvanceSoftware-main\\Controllers\\NOGController.cs",
+              "RelativeDocumentMoniker": "Controllers\\NOGController.cs",
+              "ToolTip": "C:\\Users\\hp\\Desktop\\HealthAdvance\\HealthProjectAdvanceSoftware-main\\Controllers\\NOGController.cs*",
+              "RelativeToolTip": "Controllers\\NOGController.cs*",
+              "ViewState": "AgIAABIAAAAAAAAAAAA1wCMAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-06T16:13:24.958Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

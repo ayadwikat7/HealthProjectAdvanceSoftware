@@ -1,0 +1,65 @@
+[
+  {
+    "ContainingType": "HealthAidAPI.Controllers.NOGController",
+    "Method": "GetAll",
+    "RelativePath": "api/NOG/All",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HealthAidAPI.Controllers.NOGController",
+    "Method": "DeleteById",
+    "RelativePath": "api/NOG/Delete/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HealthAidAPI.Controllers.NOGController",
+    "Method": "GetById",
+    "RelativePath": "api/NOG/Detalies/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HealthAidAPI.Controllers.NOGController",
+    "Method": "UpdateById",
+    "RelativePath": "api/NOG/Update/{id}",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "updatedNgo",
+        "Type": "HealthAidAPI.Models.NGO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]
